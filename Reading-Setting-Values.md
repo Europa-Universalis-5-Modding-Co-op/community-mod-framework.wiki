@@ -63,8 +63,6 @@ Aliases are:
 - **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated.
 - **One-way** -- changing the alias variable directly (e.g. `change_variable`) does **not** update the main setting.
 
-### Manual Setup
-
 Add `cmm_sync_setting_alias` in two places -- your registration effect (syncs on menu open) and your `_on_changed` callback (syncs immediately on UI change):
 
 ```
@@ -110,10 +108,6 @@ cmm_sync_list_field_alias = {
 	alias = your_mod_enabled_1
 }
 ```
-
-### Using the Visual Editor
-
-The [Visual Editor](CMM-Visual-Editor) shows a pencil button next to each accessor field. Click it to customize the variable name. If you change it from the default, the editor generates alias sync code automatically.
 
 ## Iterating List Items
 

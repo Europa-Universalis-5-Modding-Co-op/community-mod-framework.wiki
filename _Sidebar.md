@@ -18,7 +18,7 @@
 
 - [CMM Visual Editor](CMM-Visual-Editor)
 - [Basic Setup](Basic-Setup)
-- Settings
+- [Available Settings](Available-Settings)
   - [Toggle](Toggle)
   - [Dropdown](Dropdown)
   - [Button](Button)
@@ -26,7 +26,7 @@
   - [Slider](Slider)
   - [Text](Text)
   - [Settings List](Settings-List)
-  - [Global Settings](Global-Settings)
+- [Global Settings](Global-Settings)
 - [Conditional Visibility](Conditional-Visibility)
 - [Localization](Localization)
 

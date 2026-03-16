@@ -40,6 +40,7 @@
   - [Iterating List Items](Reading-Setting-Values#iterating-list-items)
   - [List Item Values](Reading-Setting-Values#list-item-values)
   - [Setting Aliases](Reading-Setting-Values#setting-aliases)
+  - [Dropdown Option Aliases](Reading-Setting-Values#dropdown-option-aliases)
 - [Global Settings](Global-Settings)
 - [Conditional Visibility](Conditional-Visibility)
 - [Localization](Localization)

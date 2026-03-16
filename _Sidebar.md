@@ -39,6 +39,7 @@
   - [List Fields](Reading-Setting-Values#settings-list-fields)
   - [Iterating List Items](Reading-Setting-Values#iterating-list-items)
   - [List Item Values](Reading-Setting-Values#list-item-values)
+  - [Setting Aliases](Reading-Setting-Values#setting-aliases)
 - [Global Settings](Global-Settings)
 - [Conditional Visibility](Conditional-Visibility)
 - [Localization](Localization)

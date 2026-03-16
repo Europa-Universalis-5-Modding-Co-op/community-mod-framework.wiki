@@ -1,5 +1,3 @@
-# Settings List
-
 ![CMM Ordered Settings List](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Ordered_Settings_List.png)
 
 A settings list allows you to make a table of items where each row has one or more settings (toggles, dropdowns, or numeric steppers). Lists can optionally be ordered, allowing players to rearrange rows.

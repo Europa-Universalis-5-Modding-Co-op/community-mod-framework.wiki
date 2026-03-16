@@ -1,5 +1,3 @@
-# Custom Alerts
-
 The Custom Alerts system allows mods to display dynamic, dismissable notifications in the in-game alert bar. Alerts are color-coded and interactive -- players can click them to trigger an effect, or right-click to dismiss.
 
 ![Custom Alerts](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/custom_alerts.png)

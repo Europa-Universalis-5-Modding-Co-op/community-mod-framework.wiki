@@ -1,5 +1,3 @@
-# Conditional Visibility
-
 Any setting's Scripted GUI callback can include an optional `is_shown` block to conditionally hide the setting row:
 
 ```

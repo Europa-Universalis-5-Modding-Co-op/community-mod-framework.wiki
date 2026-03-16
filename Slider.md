@@ -1,5 +1,3 @@
-# Slider
-
 ![CMM Slider](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Slider.png)
 
 You can create a slider using `cmm_register_slider_setting`:

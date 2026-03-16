@@ -1,5 +1,3 @@
-# Numeric
-
 ![CMM Numeric](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Numeric.png)
 
 You can create a numeric stepper using `cmm_register_numeric_setting`:

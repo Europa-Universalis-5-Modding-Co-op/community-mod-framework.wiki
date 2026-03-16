@@ -1,5 +1,3 @@
-# Text
-
 ![CMM Text](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Text.png)
 
 > **Note:** Text settings are **singleplayer only**.

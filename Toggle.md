@@ -1,5 +1,3 @@
-# Toggle
-
 ![CMM Toggle](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Toggle.png)
 
 You can create a toggle using `cmm_register_bool_setting`, placed inside your registration effect:

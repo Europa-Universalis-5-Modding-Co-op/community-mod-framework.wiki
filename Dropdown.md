@@ -1,5 +1,3 @@
-# Dropdown
-
 ![CMM Dropdown](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Dropdown.png)
 
 You can create a dropdown using `cmm_register_dropdown_setting`:

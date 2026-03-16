@@ -1,5 +1,3 @@
-# Localization
-
 Create or use an existing localization file for your mod settings, such as `cmf-example-mod/main_menu/localization/english/cmm_example_mod_l_english.yml`.
 
 CMM follows a standard naming scheme for all localization keys.

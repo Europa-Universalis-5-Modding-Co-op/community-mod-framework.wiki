@@ -1,0 +1,82 @@
+# Action Bar Elements
+
+The Action Bar Elements system allows mods to add custom buttons to the in-game action bar. Buttons are configurable, can show/hide and enable/disable based on conditions, and execute custom effects when clicked. Players can toggle which buttons are displayed through a settings menu.
+
+![Action Bar](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/action_bar.png)
+
+## Setup
+
+Each button requires two things: **localization keys** and a **Scripted GUI**.
+
+### Localization
+
+Create localization keys following this pattern, where `<root_key>` is your button identifier:
+
+```yaml
+l_english:
+ cmf_action_bar_element_example: "cmf_action_bar_element_example"
+ cmf_action_bar_element_example_color: "gold"
+ cmf_action_bar_element_example_icon: "@advance!"
+ cmf_action_bar_element_example_name: "Some Button"
+ cmf_action_bar_element_example_tooltip: "This is a dynamic custom Action Bar Button."
+```
+
+| Key | Description |
+|-----|-------------|
+| `<root_key>` | Must be self-referential (key and value are the same) |
+| `<root_key>_color` | Button color (see [supported colors](#supported-colors) below) |
+| `<root_key>_icon` | Text icon (e.g. `@legitimacy!`) |
+| `<root_key>_name` | Tooltip header text |
+| `<root_key>_tooltip` | Tooltip body text |
+
+### Scripted GUI
+
+Create a Scripted GUI whose name matches the root localization key. The player country is automatically set as the root scope:
+
+```
+cmf_action_bar_element_example = {
+	scope = country
+
+	is_valid = {
+		# Optional: button is greyed out when this returns false
+	}
+
+	is_shown = {
+		# Optional: button is hidden when this returns false
+	}
+
+	effect = {
+		# Runs when button is clicked
+	}
+}
+```
+
+## API
+
+### Register a Button
+
+```
+cmf_add_action_bar_element = {
+	element = cmf_action_bar_element_example
+}
+```
+
+This adds the button to the global registry and every country's personal list.
+
+### Remove a Button
+
+```
+cmf_remove_action_bar_element = {
+	element = cmf_action_bar_element_example
+}
+```
+
+## Supported Colors
+
+Button colors include: `blue`, `gold`, `gold_dark`, `silver`, `bronze`, `green`, `red`, `dark_red`, `light_red`, `purple`, `dark_purple`, `yellow`, `mid_yellow`, `brown_leather`, `bone`, `grey`, `white`, `paper`, `light_paper`, `turquoise`, `dark_turquoise`, `light_blue`, `mid_blue`, `light_green`, `mid_green`, `mid_red`, `dark_green`, `wood_brown`, `market_green`, `market_blue`, `market_red`, `enemy_red`, `allied_blue`, `intense_brown`, and more.
+
+## Notes
+
+- Buttons are registered globally in a list called `cmf_action_bar_elements`.
+- Each country has its own visibility list (`cmf_action_bar_active_elements`) so players can toggle individual buttons on/off through the settings menu.
+- Button visibility settings persist across saves.

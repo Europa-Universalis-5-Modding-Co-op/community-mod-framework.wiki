@@ -35,5 +35,3 @@ cmm_example__example_slider_on_changed = {
 ```
 
 - `cmm_apply_slider_change` -- a CMM-provided helper that handles the slider value change.
-
-The value is synced with a country variable named `[Your_Mod_ID]__[Your_Setting_ID]`.

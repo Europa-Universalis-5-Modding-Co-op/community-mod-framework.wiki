@@ -47,6 +47,6 @@ Then for later use, create a **Scripted GUI** file and a **Localization** file:
 
 ## Next Steps
 
-- [Toggle](Toggle), [Dropdown](Dropdown), [Button](Button), [Numeric](Numeric), [Slider](Slider), [Text](Text) -- individual setting types
-- [Settings List](Settings-List), [Global Settings](Global-Settings) -- advanced setting types
+- [Registering Settings](Registering-Settings) -- all supported setting types
+- [Reading Setting Values](Reading-Setting-Values) -- how to access setting values in your mod
 - [Localization](Localization) -- localization key reference

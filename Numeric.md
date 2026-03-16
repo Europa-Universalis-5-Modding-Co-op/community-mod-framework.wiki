@@ -37,14 +37,3 @@ cmm_example__example_numeric_on_changed = {
 ```
 
 - `cmm_apply_numeric_change` -- a CMM-provided helper that handles the value change based on the click modifier.
-
-The value is synced with a country variable named `[Your_Mod_ID]__[Your_Setting_ID]`.
-
-```
-if = {
-	limit = {
-		var:cmm_example__example_numeric > 5
-	}
-	# This will run if the value is greater than 5.
-}
-```

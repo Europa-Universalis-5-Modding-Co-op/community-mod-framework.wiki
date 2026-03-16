@@ -30,14 +30,3 @@ cmm_example__example_dropdown_on_changed = {
 ```
 
 - `cmm_apply_dropdown_change` -- a CMM-provided helper that handles selection.
-
-The value is synced with a country variable named `[Your_Mod_ID]__[Your_Setting_ID]`, storing the selected option ordinal (starting from 1).
-
-```
-if = {
-	limit = {
-		var:cmm_example__example_dropdown = 1
-	}
-	# This will run if the dropdown has the first option selected.
-}
-```

@@ -63,28 +63,9 @@ Aliases are:
 - **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated.
 - **One-way** -- changing the alias variable directly (e.g. `change_variable`) does **not** update the main setting.
 
-### Setting Both Variables
+### Using the Visual Editor
 
-When you create an alias in the [Visual Editor](CMM-Visual-Editor) (pencil button next to the accessor field), it generates a setter effect named after your alias. Use it to set both the main variable and alias at once, referencing only the alias key:
-
-```
-# If your alias is "mymod_difficulty":
-cmm_set_mymod_difficulty = {
-	value = 3
-}
-```
-
-For list field aliases, pass the item number:
-
-```
-# If your field alias pattern is "mymod_enabled_$i$":
-cmm_set_mymod_enabled = {
-	i = 3
-	value = 1
-}
-```
-
-These effects are generated in your mod's effects file -- you don't need to write them by hand.
+The [Visual Editor](CMM-Visual-Editor) shows a pencil button next to each accessor field. Click it to customize the variable name. If you change it from the default, the editor generates alias sync code automatically.
 
 ## Iterating List Items
 

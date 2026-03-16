@@ -134,7 +134,7 @@ cmm_example__example_list_each_item = {
 
 - `setting` -- the composite setting key (`[Your_Mod_ID]__[Your_Setting_ID]`).
 - `effect` -- the name of your scripted effect to call for each item.
-- `$i$` -- automatically substituted with the item number.
+- `$i$` -- the stable item number (1 through `item_count`), not the display position. Items are visited in display order, so for an ordered list where the player has reordered to [3, 1, 2], your effect runs with `$i$=3` first, then `$i$=1`, then `$i$=2`.
 
 ## List Item Values
 

@@ -83,15 +83,16 @@ cmm_example__example_list_each_item = {
 
 ## List Item Values
 
-If you attached values to list items (via `cmm_set_list_item_value` or the dynamic API), read them during iteration with `var:$setting$_item_$i$_value`:
+If you attached values to list items (via `cmm_set_list_item_value`, `cmm_add_settings_list_item`, or `cmm_register_settings_list_from_list`), the attached game object scope is available during iteration as `scope:cmm_list_current_item_value`:
 
 ```
 cmm_example__example_list_each_item = {
+	# scope:cmm_list_current_item_value = the attached game object scope
 	if = {
 		limit = {
 			AND = {
 				var:$setting$_item_$i$_field_1 = 1  # enabled
-				var:$setting$_item_$i$_value = flag:fine_cloth_guild
+				scope:cmm_list_current_item_value = building_type:fine_cloth_guild
 			}
 		}
 		# This item is enabled and refers to the fine_cloth_guild building

@@ -10,7 +10,7 @@ The framework is designed to be invisible when no dependent mods are active.
 |---------|-------------|
 | [Community Mod Menu](Community-Mod-Menu) | Shared in-game settings UI for mods |
 | [Custom Alerts](Custom-Alerts) | Dynamic, dismissable alerts in the in-game alert bar |
-| [Action Bar Elements](Action-Bar-Elements) | Custom buttons in the game's action bar |
+| [Action Bar](Action-Bar) | Custom action bar with configurable buttons |
 | [is_host Trigger](is_host-Trigger) | Trigger to check if the current country is controlled by the host |
 | [Community Mod Toolkit](Community-Mod-Toolkit) | Development tools for EU5 mod authors |
 

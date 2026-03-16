@@ -7,9 +7,9 @@
 - [Custom Alerts](Custom-Alerts)
   - [Setup](Custom-Alerts#setup)
   - [API](Custom-Alerts#api)
-- [Action Bar Elements](Action-Bar-Elements)
-  - [Setup](Action-Bar-Elements#setup)
-  - [API](Action-Bar-Elements#api)
+- [Action Bar](Action-Bar)
+  - [Setup](Action-Bar#setup)
+  - [API](Action-Bar#api)
 - [is_host Trigger](is_host-Trigger)
 - [Community Mod Toolkit](Community-Mod-Toolkit)
 

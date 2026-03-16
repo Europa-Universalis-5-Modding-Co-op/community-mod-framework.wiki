@@ -1,4 +1,4 @@
-# Manual Setup
+# Basic Setup
 
 The guide below is based on the CMM Example Mod, which can be found [here on GitHub](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/tree/main/submods/cmf-example-mod), where `cmf-example-mod` is the root mod folder.
 
@@ -6,7 +6,7 @@ You can always use any file name you want, but they must be placed in the correc
 
 > **Tip:** If you prefer not to write code by hand, use the [CMM Visual Editor](CMM-Visual-Editor) instead.
 
-## Basic Setup
+## Registration Effect
 
 First, create an effect file such as `cmf-example-mod/in_game/common/scripted_effects/cmm_example_effects.txt`:
 
@@ -16,7 +16,9 @@ cmm_example_register_mod = { # The setup effect you create
 }
 ```
 
-- `cmm_example_register_mod` — this is your registration effect and can be named whatever you want.
+- `cmm_example_register_mod` -- this is your registration effect and can be named whatever you want.
+
+## On Action Hook
 
 Secondly, create an `on_action` file such as `cmf-example-mod/in_game/common/on_action/cmm_example_on_action.txt`:
 
@@ -34,9 +36,11 @@ cmm_example_on_register_mod = {
 }
 ```
 
-- `cmm_on_mod_registration` — the `on_action` provided by CMM. This is how CMM will know to run your registration effect.
-- `cmm_example_on_register_mod` — your on_action that runs your registration effect. Can be named whatever you want.
-- `cmm_example_register_mod` — the effect we created above. Must match the name you chose before.
+- `cmm_on_mod_registration` -- the `on_action` provided by CMM. This is how CMM will know to run your registration effect.
+- `cmm_example_on_register_mod` -- your on_action that runs your registration effect. Can be named whatever you want.
+- `cmm_example_register_mod` -- the effect we created above. Must match the name you chose before.
+
+## Scripted GUI & Localization Files
 
 Then for later use, create a **Scripted GUI** file and a **Localization** file:
 
@@ -45,6 +49,6 @@ Then for later use, create a **Scripted GUI** file and a **Localization** file:
 
 ## Next Steps
 
-- [Basic Settings](Basic-Settings) — Toggle, dropdown, button, numeric, slider, and text settings
-- [Advanced Settings](Advanced-Settings) — Settings lists and global settings
-- [Localization](Localization) — Localization key reference
+- [Toggle](Toggle), [Dropdown](Dropdown), [Button](Button), [Numeric](Numeric), [Slider](Slider), [Text](Text) -- individual setting types
+- [Settings List](Settings-List), [Global Settings](Global-Settings) -- advanced setting types
+- [Localization](Localization) -- localization key reference

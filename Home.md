@@ -21,9 +21,15 @@ CMM is a shared in-game settings UI that allows multiple mods to hook into a sin
 | Page | Description |
 |---------|-------------|
 | [CMM Visual Editor](CMM-Visual-Editor) | Create settings without writing code |
-| [Manual Setup](CMM-Manual-Setup) | How to set up a mod integration by hand |
-| [Basic Settings](Basic-Settings) | Toggle, dropdown, button, numeric, slider, and text settings |
-| [Advanced Settings](Advanced-Settings) | Settings lists and global settings |
+| [Basic Setup](Basic-Setup) | How to set up a mod integration by hand |
+| [Toggle](Toggle) | On/off boolean setting |
+| [Dropdown](Dropdown) | Selection from a list of options |
+| [Button](Button) | Action button that triggers an effect |
+| [Numeric](Numeric) | Numeric stepper with min/max/step |
+| [Slider](Slider) | Draggable slider control |
+| [Text](Text) | Free-form text input (singleplayer only) |
+| [Settings List](Settings-List) | Table of items with per-row fields |
+| [Global Settings](Global-Settings) | Host-only settings shared across all players |
 | [Conditional Visibility](Conditional-Visibility) | Conditionally show or hide settings |
 | [Localization](Localization) | Localization key reference |
 

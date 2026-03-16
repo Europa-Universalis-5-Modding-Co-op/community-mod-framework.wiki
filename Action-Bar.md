@@ -1,4 +1,4 @@
-The Action Bar Elements system allows mods to add custom buttons to the in-game action bar. Buttons are configurable, can show/hide and enable/disable based on conditions, and execute custom effects when clicked. Players can toggle which buttons are displayed through a settings menu.
+The Action Bar allows mods to add custom buttons to the game. Buttons are configurable, can show/hide and enable/disable based on conditions, and execute custom effects when clicked. Players can toggle which buttons are displayed through a settings menu.
 
 ![Action Bar](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/action_bar.png)
 

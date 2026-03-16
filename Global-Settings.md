@@ -8,7 +8,7 @@ Every basic setting type (except text) has a global variant:
 - `cmm_register_global_slider_setting`
 - `cmm_register_global_dropdown_setting`
 
-The parameters and Scripted GUI callbacks are identical to their non-global counterparts. The only difference is that the value is stored in a **global** variable instead of a country variable. Access it with `global_var:[Your_Mod_ID]__[Your_Setting_ID]` instead of `var:`.
+The parameters and Scripted GUI callbacks are identical to their non-global counterparts. The only difference is that values are stored in global variables. See [Reading Setting Values](Reading-Setting-Values#global-settings) for how to access them.
 
 For example, registering a global toggle:
 
@@ -34,19 +34,6 @@ cmm_example__global_example_toggle_on_changed = {
 		cmm_toggle_bool_setting = {
 			setting = cmm_example__global_example_toggle
 		}
-	}
-}
-```
-
-To read the value elsewhere in your mod, use `global_var:`:
-
-```
-your_effect = {
-	if = {
-		limit = {
-			global_var:cmm_example__global_example_toggle = 1
-		}
-		# Your effect logic here
 	}
 }
 ```

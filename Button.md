@@ -1,5 +1,3 @@
-# Button
-
 ![CMM Button](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Button.png)
 
 You can create an action button using `cmm_register_button_setting`:

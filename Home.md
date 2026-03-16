@@ -1,5 +1,3 @@
-# Community Mod Framework (CMF)
-
 ![CMF Banner](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/banner.png)
 
 The Community Mod Framework is a shared mod framework for Europa Universalis 5. It provides a set of features that mods can use to integrate with the game without conflicting with each other.
@@ -12,7 +10,7 @@ The framework is designed to be invisible when no dependent mods are active.
 |---------|-------------|
 | [Custom Alerts](Custom-Alerts) | Dynamic, dismissable alerts in the in-game alert bar |
 | [Action Bar Elements](Action-Bar-Elements) | Custom buttons in the game's action bar |
-| [is_host](is_host) | Trigger to check if the current country is controlled by the host |
+| [is_host Trigger](is_host-Trigger) | Trigger to check if the current country is controlled by the host |
 
 ## Community Mod Menu (CMM)
 

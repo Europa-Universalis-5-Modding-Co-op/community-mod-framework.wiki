@@ -1,5 +1,3 @@
-# CMM Visual Editor (Beta)
-
 CMM provides a visual editor tool that lets you create and manage settings without writing any code by hand. It generates all the required files (effects, scripted GUIs, localization, on_action, and metadata) from a browser-based interface.
 
 ![CMM Visual Editor](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Visual_Editor.png)

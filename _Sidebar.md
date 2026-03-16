@@ -9,7 +9,7 @@
 - [Action Bar Elements](Action-Bar-Elements)
   - [Setup](Action-Bar-Elements#setup)
   - [API](Action-Bar-Elements#api)
-- [is_host](is_host)
+- [is_host Trigger](is_host-Trigger)
 
 </details>
 

@@ -1,5 +1,3 @@
-# Global Settings
-
 Global settings are stored in global variables instead of country variables, making them shared across all players. In multiplayer, only the host can edit global settings.
 
 Every basic setting type (except text) has a global variant:

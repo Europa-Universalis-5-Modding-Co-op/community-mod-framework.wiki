@@ -1,5 +1,3 @@
-# Basic Setup
-
 The guide below is based on the CMM Example Mod, which can be found [here on GitHub](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/tree/main/submods/cmf-example-mod), where `cmf-example-mod` is the root mod folder.
 
 You can always use any file name you want, but they must be placed in the correct folder and have the correct file extension.

@@ -1,5 +1,3 @@
-# is_host
-
 CMF provides an `is_host` trigger to check if the current country is controlled by the host player.
 
 ```

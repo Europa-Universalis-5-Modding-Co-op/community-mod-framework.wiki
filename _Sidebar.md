@@ -3,6 +3,7 @@
 <details open>
 <summary><b>Features</b></summary>
 
+- [Community Mod Menu](Community-Mod-Menu)
 - [Custom Alerts](Custom-Alerts)
   - [Setup](Custom-Alerts#setup)
   - [API](Custom-Alerts#api)
@@ -10,6 +11,7 @@
   - [Setup](Action-Bar-Elements#setup)
   - [API](Action-Bar-Elements#api)
 - [is_host Trigger](is_host-Trigger)
+- [Community Mod Toolkit](Community-Mod-Toolkit)
 
 </details>
 
@@ -42,6 +44,3 @@
 - [Localization](Localization)
 
 </details>
-
-**Other**
-- [Community Mod Toolkit](Community-Mod-Toolkit)

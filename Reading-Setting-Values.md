@@ -63,6 +63,54 @@ Aliases are:
 - **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated.
 - **One-way** -- changing the alias variable directly (e.g. `change_variable`) does **not** update the main setting.
 
+### Manual Setup
+
+Add `cmm_sync_setting_alias` in two places -- your registration effect (syncs on menu open) and your `_on_changed` callback (syncs immediately on UI change):
+
+```
+# In your registration effect:
+your_mod_register = {
+	cmm_register_bool_setting = {
+		mod_id = your_mod
+		setting_id = my_toggle
+		tab_id = general
+		group_id = settings
+		default_value = 1
+	}
+	cmm_sync_setting_alias = {
+		setting = your_mod__my_toggle
+		alias = your_mod_toggle
+	}
+}
+```
+
+```
+# In your _on_changed callback:
+your_mod__my_toggle_on_changed = {
+	scope = country
+	effect = {
+		cmm_toggle_bool_setting = {
+			setting = your_mod__my_toggle
+		}
+		cmm_sync_setting_alias = {
+			setting = your_mod__my_toggle
+			alias = your_mod_toggle
+		}
+	}
+}
+```
+
+Now `var:your_mod_toggle` mirrors `var:your_mod__my_toggle`.
+
+For list fields, use `cmm_sync_list_field_alias` with a concrete item number for each item:
+
+```
+cmm_sync_list_field_alias = {
+	field = your_mod__your_list_item_1_field_1
+	alias = your_mod_enabled_1
+}
+```
+
 ### Using the Visual Editor
 
 The [Visual Editor](CMM-Visual-Editor) shows a pencil button next to each accessor field. Click it to customize the variable name. If you change it from the default, the editor generates alias sync code automatically.

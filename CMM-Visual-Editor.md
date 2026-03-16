@@ -36,10 +36,10 @@ The launcher is also available for download on the [releases page](https://githu
 
 The tool writes the following five files into your mod directory, where `<prefix>` is the file prefix you choose (defaults to your mod ID).
 
-- `in_game/common/on_action/<prefix>_menu_on_action.txt` — hooks your mod into `cmm_on_mod_registration`.
-- `in_game/common/scripted_effects/<prefix>_menu_effects.txt` — all `cmm_register_*` calls and text setting callbacks.
-- `in_game/common/scripted_guis/<prefix>_menu_scripted_gui.txt` — `_on_changed` scripted GUI callbacks for each setting.
-- `main_menu/localization/english/<prefix>_menu_l_english.yml` — all localization keys.
+- `in_game/common/on_action/<prefix>_cmm_on_action.txt` — hooks your mod into `cmm_on_mod_registration`.
+- `in_game/common/scripted_effects/<prefix>_cmm_effects.txt` — all `cmm_register_*` calls and text setting callbacks.
+- `in_game/common/scripted_guis/<prefix>_cmm_scripted_gui.txt` — `_on_changed` scripted GUI callbacks for each setting.
+- `main_menu/localization/english/<prefix>_cmm_l_english.yml` — all localization keys.
 - `.metadata/metadata.json` — mod metadata with CMM listed as a dependency.
 
 These are the only files the tool reads and writes. Any other files in your mod directory are left untouched.

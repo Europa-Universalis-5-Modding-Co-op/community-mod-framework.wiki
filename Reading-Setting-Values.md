@@ -54,6 +54,55 @@ For example, the "enabled" bool field (slot 1) for item 3:
 var:cmm_example__example_list_item_3_field_1
 ```
 
+## Setting Aliases
+
+You can give a setting an **alias** -- a second variable that mirrors the main setting value. This lets you use a shorter or more meaningful name in your scripts while keeping the CMM internal name intact.
+
+Aliases are:
+- **Synced on menu open** -- every time CMM registration runs, the alias is set to the main variable's current value.
+- **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated.
+- **One-way** -- changing the alias variable directly (e.g. `change_variable`) does **not** update the main setting.
+
+### Core Helpers
+
+**Sync an alias** (copy main → alias):
+
+```
+cmm_sync_setting_alias = {
+	setting = mymod__difficulty
+	alias = mymod_difficulty
+}
+```
+
+**Set both at once** (main and alias):
+
+```
+cmm_set_with_alias = {
+	setting = mymod__difficulty
+	alias = mymod_difficulty
+	value = 3
+}
+```
+
+For list fields (always country-scoped):
+
+```
+cmm_sync_list_field_alias = {
+	field = mymod__my_list_item_1_field_1
+	alias = mymod_enabled_1
+}
+
+cmm_set_list_field_with_alias = {
+	field = mymod__my_list_item_1_field_1
+	alias = mymod_enabled_1
+	value = 1
+}
+```
+
+### Using the Visual Editor
+
+The [Visual Editor](CMM-Visual-Editor) shows a pencil button next to each accessor field. Click it to customize the variable name. If you change it from the default, the editor generates alias sync code automatically.
+
 ## Iterating List Items
 
 CMM provides `cmm_for_each_list_item` to iterate over all items in a list. It calls your effect with `$i$` set to each item number in the current order (respecting any reordering the player has done).

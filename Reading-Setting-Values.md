@@ -109,6 +109,36 @@ cmm_sync_list_field_alias = {
 }
 ```
 
+### Dropdown Option Aliases
+
+You can assign an alias to individual [dropdown](Dropdown) options. When that option is selected, a variable with the alias name is set. When a different option is selected, the alias variable is removed. This lets you check which option is active with `has_variable`.
+
+Add the following in both your registration effect and `_on_changed` callback (after `cmm_apply_dropdown_change`). Remove all aliased option variables first, then set the active one:
+
+```
+remove_variable = using_feature_b
+remove_variable = using_feature_c
+if = {
+	limit = { var:your_mod__your_dropdown = 2 }
+	set_variable = { name = using_feature_b value = yes }
+}
+if = {
+	limit = { var:your_mod__your_dropdown = 3 }
+	set_variable = { name = using_feature_c value = yes }
+}
+```
+
+Then check the active option anywhere:
+
+```
+if = {
+	limit = { has_variable = using_feature_b }
+	# Option 2 is selected
+}
+```
+
+Not all options need an alias -- option 1 in this example has none. For global dropdowns, use `remove_global_variable` / `set_global_variable` and `global_var:` instead.
+
 ## Iterating List Items
 
 CMM provides `cmm_for_each_list_item` to iterate over all items in a list. It calls your effect with `$i$` set to each item number in the current order (respecting any reordering the player has done).

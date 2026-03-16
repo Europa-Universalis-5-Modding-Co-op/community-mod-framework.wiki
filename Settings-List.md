@@ -83,7 +83,7 @@ cmm_example__example_list_on_changed = {
 
 ## Attaching Values to List Items
 
-You can attach an arbitrary flag value to each item in a settings list. This lets you associate a game object key (such as a building type, good, or any other identifier) with a row so you can branch on it during iteration.
+You can attach a game object scope to each item in a settings list. This lets you associate a building type, trade good, or any other game object with a row so you can access it during iteration.
 
 Call `cmm_set_list_item_value` inside your registration effect, after `cmm_register_settings_list`:
 
@@ -97,9 +97,9 @@ cmm_example_register_mod = {
 		is_ordered = 0
 	}
 
-	cmm_set_list_item_value = { mod_id = cmm_example setting_id = example_list item = 1 value = fine_cloth_guild }
-	cmm_set_list_item_value = { mod_id = cmm_example setting_id = example_list item = 2 value = grain_depot }
-	cmm_set_list_item_value = { mod_id = cmm_example setting_id = example_list item = 3 value = silk_workshop }
+	cmm_set_list_item_value = { mod_id = cmm_example setting_id = example_list item = 1 value = building_type:fine_cloth_guild }
+	cmm_set_list_item_value = { mod_id = cmm_example setting_id = example_list item = 2 value = building_type:grain_depot }
+	cmm_set_list_item_value = { mod_id = cmm_example setting_id = example_list item = 3 value = building_type:silk_workshop }
 
 	cmm_register_list_bool_field = {
 		mod_id = cmm_example
@@ -114,9 +114,11 @@ The display name in the CMM menu comes from the localization key (`[Your_Mod_ID]
 
 ## Registering a List from a Game List
 
-When your list items correspond directly to game objects (such as building types, trade goods, etc.) you can build the list dynamically using `cmm_begin_settings_list` / `cmm_add_settings_list_item` / `cmm_finish_settings_list` instead of specifying a fixed `item_count`.
+When your list items correspond directly to game objects (such as building types, trade goods, etc.) you can build the list dynamically instead of specifying a fixed `item_count`.
 
-Each added row label is the localization key of its `value`, so no separate `_item_N_name` localization keys are required.
+### Using cmm_add_settings_list_item
+
+Use `cmm_begin_settings_list` / `cmm_add_settings_list_item` / `cmm_finish_settings_list` to add items one by one. Each call takes a `value` (the game object scope to attach) and a `name` (the localization key for the row label).
 
 ```
 cmm_example_register_mod = {
@@ -127,10 +129,10 @@ cmm_example_register_mod = {
 		is_ordered = 0
 	}
 
-	# Add items one by one
-	cmm_add_settings_list_item = { mod_id = cmm_example setting_id = building_list value = fine_cloth_guild }
-	cmm_add_settings_list_item = { mod_id = cmm_example setting_id = building_list value = grain_depot }
-	cmm_add_settings_list_item = { mod_id = cmm_example setting_id = building_list value = silk_workshop }
+	# name = localization key for the row label, value = attached game object scope
+	cmm_add_settings_list_item = { mod_id = cmm_example setting_id = building_list value = building_type:fine_cloth_guild name = fine_cloth_guild }
+	cmm_add_settings_list_item = { mod_id = cmm_example setting_id = building_list value = building_type:grain_depot name = grain_depot }
+	cmm_add_settings_list_item = { mod_id = cmm_example setting_id = building_list value = building_type:silk_workshop name = silk_workshop }
 
 	# Must call this before registering fields
 	cmm_finish_settings_list = { mod_id = cmm_example setting_id = building_list }
@@ -144,10 +146,37 @@ cmm_example_register_mod = {
 }
 ```
 
-**Key rules for the dynamic API:**
+### Using cmm_register_settings_list_from_list
 
-- Items are auto-numbered starting from 1 in the order you call `cmm_add_settings_list_item`.
+Alternatively, use `cmm_register_settings_list_from_list` to build a settings list directly from an existing country variable list. Each entry in the source list becomes one row, and its scope is automatically stored as the item value:
+
+```
+cmm_example_register_mod = {
+	# Assumes my_buildings_list is a country variable list of building_type scopes
+	cmm_register_settings_list_from_list = {
+		mod_id = cmm_example
+		setting_id = building_list
+		tab_id = buildings
+		is_ordered = 0
+		list = my_buildings_list
+	}
+
+	cmm_register_list_bool_field = {
+		mod_id = cmm_example
+		setting_id = building_list
+		field_id = enabled
+		default_value = 1
+	}
+}
+```
+
+Row labels use the `[Mod_ID]__[Setting_ID]_item_[N]_name` localization key pattern.
+
+### Key rules for the dynamic API
+
+- Items are auto-numbered starting from 1 in the order they are added.
 - Maximum 20 items (same limit as the static API). Items beyond 20 are silently ignored.
-- `cmm_finish_settings_list` must be called before any field registration (`cmm_register_list_bool_field`, etc.).
-- The entire begin/add/finish block runs on every registration cycle, but is idempotent -- items are only added on the first run.
-- The Scripted GUI callback and localization for the list name, column header (`_item_column_name`), and field headers follow the same patterns as a static list. Row label localization (`_item_N_name` keys) is not needed since the row label comes from each value key.
+- `cmm_finish_settings_list` must be called before any field registration (`cmm_register_list_bool_field`, etc.). Not needed when using `cmm_register_settings_list_from_list`.
+- The entire block runs on every registration cycle, but is idempotent -- items are only added on the first run.
+- The Scripted GUI callback and localization for the list name, column header (`_item_column_name`), and field headers follow the same patterns as a static list.
+- When using `cmm_add_settings_list_item`, the `name` parameter sets the localization key for each row label. When using `cmm_register_settings_list_from_list`, row labels require `_item_N_name` localization keys.

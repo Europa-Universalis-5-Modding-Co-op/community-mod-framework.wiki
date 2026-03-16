@@ -1,12 +1,10 @@
-# Advanced Settings
-
-## Settings List
+# Settings List
 
 ![CMM Ordered Settings List](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Ordered_Settings_List.png)
 
 A settings list allows you to make a table of items where each row has one or more settings (toggles, dropdowns, or numeric steppers). Lists can optionally be ordered, allowing players to rearrange rows.
 
-### Registering a List
+## Registering a List
 
 First, register the list itself using `cmm_register_settings_list`:
 
@@ -25,7 +23,7 @@ cmm_example_register_mod = {
 - `item_count` -- the number of rows in the list, between 1 and 20.
 - `is_ordered` -- when set to 1, players can reorder rows by clicking the arrow buttons. Click moves one position; shift+click moves to the top or bottom.
 
-### Registering List Fields
+## Registering List Fields
 
 After registering the list, register one or more fields. Each field becomes a column in the list:
 
@@ -66,7 +64,7 @@ After registering the list, register one or more fields. Each field becomes a co
 	}
 ```
 
-### List Scripted GUI
+## List Scripted GUI
 
 Add the Scripted GUI callback for the list:
 
@@ -85,7 +83,7 @@ cmm_example__example_list_on_changed = {
 
 - `cmm_apply_list_change` -- a CMM-provided helper that handles all list interactions (reordering, toggling, dropdown cycling, and numeric changes).
 
-### Reading List Field Values
+## Reading List Field Values
 
 Each field value is stored in a country variable following this pattern:
 
@@ -102,7 +100,7 @@ For example, with the list registered above, the "enabled" bool field (slot 1) f
 var:cmm_example__example_list_item_3_field_1
 ```
 
-### Iterating List Items
+## Iterating List Items
 
 CMM provides `cmm_for_each_list_item` to iterate over all items in a list. It resolves each item identity and calls your effect with `$i$` set to the item number, so you can use it directly in variable names.
 
@@ -132,7 +130,7 @@ cmm_example__example_list_each_item = {
 - `effect` -- the name of your scripted effect to call for each item.
 - `$i$` -- automatically substituted with the item number, allowing you to construct variable names like `var:cmm_example__example_list_item_$i$_field_1`.
 
-### Attaching Values to List Items
+## Attaching Values to List Items
 
 You can attach an arbitrary flag value to each item in a settings list. This lets you associate a game object key (such as a building type, good, or any other identifier) with a row so you can branch on it during iteration.
 
@@ -180,7 +178,7 @@ cmm_example__example_list_each_item = {
 
 The display name in the CMM menu comes from the localization key (`[Your_Mod_ID]__[Your_Setting_ID]_item_[index]_name`) and is independent of the attached value.
 
-### Registering a List from a Game List
+## Registering a List from a Game List
 
 When your list items correspond directly to game objects (such as building types, trade goods, etc.) you can build the list dynamically using `cmm_begin_settings_list` / `cmm_add_settings_list_item` / `cmm_finish_settings_list` instead of specifying a fixed `item_count`.
 
@@ -240,60 +238,3 @@ cmm_example__building_list_each_item = {
 - `cmm_finish_settings_list` must be called before any field registration (`cmm_register_list_bool_field`, etc.).
 - The entire begin/add/finish block runs on every registration cycle, but is idempotent -- items are only added on the first run.
 - The Scripted GUI callback and localization for the list name, column header (`_item_column_name`), and field headers follow the same patterns as a static list. Row label localization (`_item_N_name` keys) is not needed since the row label comes from each value key.
-
----
-
-## Global Settings
-
-Global settings are stored in global variables instead of country variables, making them shared across all players. In multiplayer, only the host can edit global settings.
-
-Every basic setting type (except text) has a global variant:
-
-- `cmm_register_global_bool_setting`
-- `cmm_register_global_button_setting`
-- `cmm_register_global_numeric_setting`
-- `cmm_register_global_slider_setting`
-- `cmm_register_global_dropdown_setting`
-
-The parameters and Scripted GUI callbacks are identical to their non-global counterparts. The only difference is that the value is stored in a **global** variable instead of a country variable. Access it with `global_var:[Your_Mod_ID]__[Your_Setting_ID]` instead of `var:`.
-
-For example, registering a global toggle:
-
-```
-cmm_example_register_mod = {
-	cmm_register_global_bool_setting = {
-		mod_id = cmm_example
-		setting_id = global_example_toggle
-		tab_id = global
-		group_id = global_toggles
-		default_value = 0
-	}
-}
-```
-
-With the same Scripted GUI pattern:
-
-```
-cmm_example__global_example_toggle_on_changed = {
-	scope = country
-
-	effect = {
-		cmm_toggle_bool_setting = {
-			setting = cmm_example__global_example_toggle
-		}
-	}
-}
-```
-
-To read the value elsewhere in your mod, use `global_var:`:
-
-```
-your_effect = {
-	if = {
-		limit = {
-			global_var:cmm_example__global_example_toggle = 1
-		}
-		# Your effect logic here
-	}
-}
-```

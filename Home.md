@@ -26,6 +26,10 @@ CMM is a shared in-game settings UI that allows multiple mods to hook into a sin
 | [Conditional Visibility](Conditional-Visibility) | Conditionally show or hide settings |
 | [Localization](Localization) | Localization key reference |
 
+## [Community Mod Toolkit (CMT)](Community-Mod-Toolkit)
+
+A companion set of development tools for EU5 mod authors: CMM Visual Editor, Steam Workshop upload tool, and automated translation tool.
+
 ## Links
 
 - [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3605358788)

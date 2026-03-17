@@ -113,18 +113,51 @@ cmm_sync_list_field_alias = {
 
 You can assign an alias to individual [dropdown](Dropdown) options. When that option is selected, a variable with the alias name is set. When a different option is selected, the alias variable is removed. This lets you check which option is active with `has_variable`.
 
-Add `cmm_sync_dropdown_option_alias` in both your registration effect and `_on_changed` callback (after `cmm_apply_dropdown_change`), one call per aliased option:
+Add `cmm_sync_dropdown_option_alias` in two places, one call per aliased option. Not all options need an alias -- option 1 in this example has none.
 
 ```
-cmm_sync_dropdown_option_alias = {
-	setting = your_mod__your_dropdown
-	index = 2
-	alias = using_feature_b
+# In your registration effect:
+your_mod_register = {
+	cmm_register_dropdown_setting = {
+		mod_id = your_mod
+		setting_id = your_dropdown
+		tab_id = general
+		group_id = general_values
+		default_index = 1
+		option_count = 3
+	}
+	cmm_sync_dropdown_option_alias = {
+		setting = your_mod__your_dropdown
+		index = 2
+		alias = using_feature_b
+	}
+	cmm_sync_dropdown_option_alias = {
+		setting = your_mod__your_dropdown
+		index = 3
+		alias = using_feature_c
+	}
 }
-cmm_sync_dropdown_option_alias = {
-	setting = your_mod__your_dropdown
-	index = 3
-	alias = using_feature_c
+```
+
+```
+# In your _on_changed Scripted GUI callback:
+your_mod__your_dropdown_on_changed = {
+	scope = country
+	effect = {
+		cmm_apply_dropdown_change = {
+			setting = your_mod__your_dropdown
+		}
+		cmm_sync_dropdown_option_alias = {
+			setting = your_mod__your_dropdown
+			index = 2
+			alias = using_feature_b
+		}
+		cmm_sync_dropdown_option_alias = {
+			setting = your_mod__your_dropdown
+			index = 3
+			alias = using_feature_c
+		}
+	}
 }
 ```
 
@@ -136,8 +169,6 @@ if = {
 	# Option 2 is selected
 }
 ```
-
-Not all options need an alias -- option 1 in this example has none.
 
 ## Iterating List Items
 

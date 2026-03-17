@@ -19,19 +19,20 @@ cmm_example_register_mod = {
 
 The parameters are the same as [numeric](Numeric) settings. Players can click on the track to jump to a position, double click to drag, or use the `-` / `+` buttons on either side.
 
-Then add the Scripted GUI callback:
+That's all that's needed -- CMM auto-applies the value when the player changes it.
+
+### Optional Callback
+
+If you need custom side effects when the slider changes (e.g. syncing an alias or controlling [conditional visibility](Conditional-Visibility)), define a `_on_changed` Scripted GUI:
 
 ```
 cmm_example__example_slider_on_changed = {
 	scope = country
 
 	effect = {
-		cmm_apply_slider_change = {
-			setting = cmm_example__example_slider
-		}
-		# optional custom logic
+		# Your custom side effects here
 	}
 }
 ```
 
-- `cmm_apply_slider_change` -- a CMM-provided helper that handles the slider value change.
+You do **not** need to call any CMM helper inside the effect -- the value is already applied before your callback runs.

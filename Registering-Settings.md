@@ -1,4 +1,4 @@
-All setting types below are registered inside the registration effect you create during [Basic Setup](Basic-Setup). Each setting requires a **Scripted GUI callback** in your scripted GUI file (except [Text](Text), which uses a scripted effect).
+All setting types below are registered inside the registration effect you create during [Basic Setup](Basic-Setup). Toggle, dropdown, numeric, and slider settings are auto-applied and do not require a callback. Button settings require a Scripted GUI callback, text settings require a scripted effect callback, and settings lists require a Scripted GUI callback with `cmm_apply_list_change`.
 
 ![CMM Example Mod](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Example_Mod.png)
 
@@ -12,4 +12,4 @@ All setting types below are registered inside the registration effect you create
 | [Text](Text) | `cmm_register_text_setting` | Free-form text input (singleplayer only) |
 | [Settings List](Settings-List) | `cmm_register_settings_list` | Table of items with per-row fields |
 
-All setting types except text and settings list also have [global variants](Global-Settings) that are shared across all players and host-editable in multiplayer.
+All setting types except text also have [global variants](Global-Settings) that are shared across all players and host-editable in multiplayer.

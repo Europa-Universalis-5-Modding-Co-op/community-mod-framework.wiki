@@ -113,18 +113,18 @@ cmm_sync_list_field_alias = {
 
 You can assign an alias to individual [dropdown](Dropdown) options. When that option is selected, a variable with the alias name is set. When a different option is selected, the alias variable is removed. This lets you check which option is active with `has_variable`.
 
-Add the following in both your registration effect and `_on_changed` callback (after `cmm_apply_dropdown_change`). Remove all aliased option variables first, then set the active one:
+Add `cmm_sync_dropdown_option_alias` in both your registration effect and `_on_changed` callback (after `cmm_apply_dropdown_change`), one call per aliased option:
 
 ```
-remove_variable = using_feature_b
-remove_variable = using_feature_c
-if = {
-	limit = { var:your_mod__your_dropdown = 2 }
-	set_variable = { name = using_feature_b value = yes }
+cmm_sync_dropdown_option_alias = {
+	setting = your_mod__your_dropdown
+	index = 2
+	alias = using_feature_b
 }
-if = {
-	limit = { var:your_mod__your_dropdown = 3 }
-	set_variable = { name = using_feature_c value = yes }
+cmm_sync_dropdown_option_alias = {
+	setting = your_mod__your_dropdown
+	index = 3
+	alias = using_feature_c
 }
 ```
 
@@ -137,7 +137,7 @@ if = {
 }
 ```
 
-Not all options need an alias -- option 1 in this example has none. For global dropdowns, use `remove_global_variable` / `set_global_variable` and `global_var:` instead.
+Not all options need an alias -- option 1 in this example has none.
 
 ## Iterating List Items
 

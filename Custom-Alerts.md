@@ -47,10 +47,10 @@ The player country is automatically set as the root scope.
 
 All effects require **country scope**.
 
-### Show an Alert
+### Add an Alert
 
 ```
-cmf_show_alert = {
+cmf_add_alert = {
 	alert = cmf_alert_example
 }
 ```
@@ -63,10 +63,10 @@ cmf_remove_alert = {
 }
 ```
 
-### Check if an Alert is Shown
+### Check if an Alert is Active
 
 ```
-cmf_is_alert_shown = {
+cmf_is_alert_active = {
 	alert = cmf_alert_example
 }
 ```

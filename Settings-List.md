@@ -23,7 +23,7 @@ cmm_example_register_mod = {
 
 ### How Ordering Works
 
-Each item has a **stable identity number** (1 through `item_count`) that never changes. Field values are stored against this number -- `var:mod__list_item_1_field_1` always belongs to item 1 regardless of where it appears on screen.
+Each item has a **stable identity number** (1 through `item_count`) that never changes. Field values are stored against this number and always belong to the same item regardless of where it appears on screen.
 
 Reordering only changes a separate **display order list**. When a player moves item 3 to the top, the field variables stay in place -- only the display list is rearranged.
 
@@ -190,3 +190,40 @@ Row labels use the `[Mod_ID]__[Setting_ID]_item_[N]_name` localization key patte
 - The entire block runs on every registration cycle, but is idempotent -- items are only added on the first run.
 - The Scripted GUI callback and localization for the list name, column header (`_item_column_name`), and field headers follow the same patterns as a static list.
 - When using `cmm_add_settings_list_item`, the `name` parameter sets the localization key for each row label. When using `cmm_register_settings_list_from_list`, row labels require `_item_N_name` localization keys.
+
+## Global Settings Lists
+
+Settings lists also have global variants, registered with `cmm_register_global_settings_list`, `cmm_begin_global_settings_list`, and `cmm_register_global_settings_list_from_list`. These work identically to their non-global counterparts, but field values are stored in global variable maps instead of country variable maps. In multiplayer, only the host can edit global lists.
+
+```
+cmm_example_register_mod = {
+	cmm_register_global_settings_list = {
+		mod_id = cmm_example
+		setting_id = global_example_list
+		tab_id = global
+		item_count = 3
+		is_ordered = 1
+	}
+
+	cmm_register_list_bool_field = {
+		mod_id = cmm_example
+		setting_id = global_example_list
+		field_id = enabled
+		default_value = 1
+	}
+}
+```
+
+The Scripted GUI callback follows the same pattern:
+
+```
+cmm_example__global_example_list_on_changed = {
+	scope = country
+
+	effect = {
+		cmm_apply_list_change = {
+			setting = cmm_example__global_example_list
+		}
+	}
+}
+```

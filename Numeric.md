@@ -21,20 +21,19 @@ cmm_example_register_mod = {
 - `min_value` / `max_value` -- the allowed range.
 - `step_value` -- how much the value changes per click. Ctrl+click changes by 5x the step, and shift+click jumps to min or max.
 
-That's all that's needed -- CMM auto-applies the value when the player changes it.
-
-### Optional Callback
-
-If you need custom side effects when the value changes (e.g. syncing an alias or controlling [conditional visibility](Conditional-Visibility)), define a `_on_changed` Scripted GUI:
+Then add the Scripted GUI callback:
 
 ```
 cmm_example__example_numeric_on_changed = {
 	scope = country
 
 	effect = {
-		# Your custom side effects here
+		cmm_apply_numeric_change = {
+			setting = cmm_example__example_numeric
+		}
+		# optional custom logic
 	}
 }
 ```
 
-You do **not** need to call any CMM helper inside the effect -- the value is already applied before your callback runs.
+- `cmm_apply_numeric_change` -- a CMM-provided helper that handles the value change based on the click modifier.

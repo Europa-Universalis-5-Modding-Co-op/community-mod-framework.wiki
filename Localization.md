@@ -43,19 +43,6 @@ l_english:
  cmm_example__example_dropdown_option_3_name: "Option C"  # Third option
 ```
 
-### Dropdown Option Tooltips
-
-Each dropdown option can have an optional tooltip: `[Your_Mod_ID]__[Your_Setting_ID]_option_[index]_desc`
-
-```yaml
-l_english:
- cmm_example__example_dropdown_option_1_desc: "Description for Option A."
- cmm_example__example_dropdown_option_2_desc: "Description for Option B."
- cmm_example__example_dropdown_option_3_desc: "Description for Option C."
-```
-
-If a `_desc` key is not defined for an option, no tooltip is shown for that option.
-
 ## Button Text
 
 Buttons require a localization key for the text on the button: `[Your_Mod_ID]__[Your_Setting_ID]_text`

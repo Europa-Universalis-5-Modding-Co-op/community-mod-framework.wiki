@@ -2,6 +2,8 @@ The guide below is based on the CMM Example Mod, which can be found [here on Git
 
 You can always use any file name you want, but they must be placed in the correct folder and have the correct file extension.
 
+> **Tip:** If you prefer not to write code by hand, use the [CMM Visual Editor](CMM-Visual-Editor) instead.
+
 ## Registration Effect
 
 First, create an effect file such as `cmf-example-mod/in_game/common/scripted_effects/cmm_example_effects.txt`:
@@ -38,12 +40,10 @@ cmm_example_on_register_mod = {
 
 ## Scripted GUI & Localization Files
 
-Then create a **Localization** file and (if needed) a **Scripted GUI** file:
+Then for later use, create a **Scripted GUI** file and a **Localization** file:
 
-- `cmf-example-mod/main_menu/localization/english/cmm_example_mod_l_english.yml`
 - `cmf-example-mod/in_game/common/scripted_guis/cmm_example_scripted_gui.txt`
-
-Bool, dropdown, numeric, and slider settings are auto-applied and do not require a Scripted GUI callback. You only need a Scripted GUI file if you use button settings, settings lists, optional `_on_changed` callbacks for custom side effects, or [conditional visibility](Conditional-Visibility).
+- `cmf-example-mod/main_menu/localization/english/cmm_example_mod_l_english.yml`
 
 ## Next Steps
 

@@ -14,21 +14,21 @@ cmm_example_register_mod = {
 }
 ```
 
-That's all that's needed -- the toggle is fully functional. CMM auto-applies the value when the player clicks it.
-
-### Optional Callback
-
-If you need custom side effects when the toggle changes (e.g. running additional logic, syncing an alias, or controlling [conditional visibility](Conditional-Visibility)), define a `_on_changed` Scripted GUI:
+Then inside your Scripted GUI file add:
 
 ```
 cmm_example__example_toggle_on_changed = {
 	scope = country
 
 	effect = {
-		# Your custom side effects here
+		cmm_toggle_bool_setting = {
+			setting = cmm_example__example_toggle
+		}
+		# optional custom effects
 	}
 }
 ```
 
-- `cmm_example__example_toggle_on_changed` -- must be named `[Your_Mod_ID]__[Your_Setting_ID]_on_changed`.
-- You do **not** need to call any CMM helper inside the effect -- the value is already applied before your callback runs.
+- `cmm_example__example_toggle_on_changed` -- runs whenever the toggle is clicked. Must be named `[Your_Mod_ID]__[Your_Setting_ID]_on_changed`.
+- `cmm_toggle_bool_setting` -- a CMM-provided helper that handles the setting change.
+- `setting` -- must be `[Your_Mod_ID]__[Your_Setting_ID]`.

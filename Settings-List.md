@@ -23,13 +23,13 @@ cmm_example_register_mod = {
 
 ### How Ordering Works
 
-Each item has a **stable identity number** (1 through `item_count`) that never changes. Field values are stored against this number -- `var:mod__list_item_1_field_1` always belongs to item 1 regardless of where it appears on screen.
+Each item has a **stable identity number** (1 through `item_count`) that never changes. Field values are stored against this number — the value for item 1's first field is always keyed as `flag:mod__list_item_1_f1` regardless of where it appears on screen.
 
-Reordering only changes a separate **display order list**. When a player moves item 3 to the top, the field variables stay in place -- only the display list is rearranged.
+Reordering only changes a separate **display order list**. When a player moves item 3 to the top, the field values stay in place — only the display list is rearranged.
 
 This matters for iteration. `cmm_for_each_list_item` visits items in **display order**, but `$i$` resolves to the **stable item number**. So if the player reorders to [3, 1, 2], your effect runs with `$i$=3` first, then `$i$=1`, then `$i$=2`. The order of iteration reflects the player's chosen priority.
 
-For example, an auto-builder mod could register buildings as an ordered list. The player drags their preferred build order, and `cmm_for_each_list_item` iterates in that order -- the first enabled building encountered is the one to construct.
+For example, an auto-builder mod could register buildings as an ordered list. The player drags their preferred build order, and `cmm_for_each_list_item` iterates in that order — the first enabled building encountered is the one to construct.
 
 ## Registering List Fields
 
@@ -74,7 +74,7 @@ After registering the list, register one or more fields. Each field becomes a co
 
 ## List Scripted GUI
 
-Add the Scripted GUI callback for the list:
+Settings lists require a Scripted GUI callback (unlike other setting types which use auto-apply):
 
 ```
 cmm_example__example_list_on_changed = {

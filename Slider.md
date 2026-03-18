@@ -19,19 +19,6 @@ cmm_example_register_mod = {
 
 The parameters are the same as [numeric](Numeric) settings. Players can click on the track to jump to a position, double click to drag, or use the `-` / `+` buttons on either side.
 
-Then add the Scripted GUI callback:
+That's it — the slider works automatically.
 
-```
-cmm_example__example_slider_on_changed = {
-	scope = country
-
-	effect = {
-		cmm_apply_slider_change = {
-			setting = cmm_example__example_slider
-		}
-		# optional custom logic
-	}
-}
-```
-
-- `cmm_apply_slider_change` -- a CMM-provided helper that handles the slider value change.
+To run custom logic when the value changes, see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

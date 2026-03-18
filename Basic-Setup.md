@@ -38,12 +38,15 @@ cmm_example_on_register_mod = {
 - `cmm_example_on_register_mod` -- your on_action that runs your registration effect. Can be named whatever you want.
 - `cmm_example_register_mod` -- the effect we created above. Must match the name you chose before.
 
-## Scripted GUI & Localization Files
+## Localization File
 
-Then for later use, create a **Scripted GUI** file and a **Localization** file:
+Then create a **Localization** file for your settings:
+
+- `cmf-example-mod/main_menu/localization/english/cmm_example_mod_l_english.yml`
+
+Optionally, if you need [conditional visibility](Conditional-Visibility) or [settings lists](Settings-List), also create a **Scripted GUI** file:
 
 - `cmf-example-mod/in_game/common/scripted_guis/cmm_example_scripted_gui.txt`
-- `cmf-example-mod/main_menu/localization/english/cmm_example_mod_l_english.yml`
 
 ## Next Steps
 

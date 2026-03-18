@@ -14,21 +14,6 @@ cmm_example_register_mod = {
 }
 ```
 
-Then inside your Scripted GUI file add:
+That's it — the toggle works automatically. When the player clicks it, the value is toggled between 0 and 1.
 
-```
-cmm_example__example_toggle_on_changed = {
-	scope = country
-
-	effect = {
-		cmm_toggle_bool_setting = {
-			setting = cmm_example__example_toggle
-		}
-		# optional custom effects
-	}
-}
-```
-
-- `cmm_example__example_toggle_on_changed` -- runs whenever the toggle is clicked. Must be named `[Your_Mod_ID]__[Your_Setting_ID]_on_changed`.
-- `cmm_toggle_bool_setting` -- a CMM-provided helper that handles the setting change.
-- `setting` -- must be `[Your_Mod_ID]__[Your_Setting_ID]`.
+To run custom logic when the toggle changes, see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

@@ -1,15 +1,15 @@
-Setting values are stored as variables that you can read anywhere in your mod's scripted effects or triggers.
+Setting values are stored in EU5 variable maps. You can read them anywhere in your mod's scripted effects or triggers using the `"variable_map(cmm|...)"` syntax.
 
 ## Basic Settings
 
-Toggle, dropdown, numeric, and slider settings store their value in a **country variable** named `[Your_Mod_ID]__[Your_Setting_ID]`.
+Toggle, dropdown, numeric, and slider settings store their value in the country-scoped `cmm` variable map, keyed by `flag:[Your_Mod_ID]__[Your_Setting_ID]`.
 
-Access it with `var:`:
+Access it with the `"variable_map()"` quoted scope link:
 
 ```
 if = {
 	limit = {
-		var:cmm_example__example_toggle = 1
+		"variable_map(cmm|flag:cmm_example__example_toggle)" >= 1
 	}
 	# Runs if the toggle is enabled
 }
@@ -24,14 +24,25 @@ if = {
 | Button | No stored value (fires an effect on click) |
 | Text | No stored value (submitted text is passed as `$text$` to the callback) |
 
+When reading inside a parameterized effect where the setting key comes from a macro, use a local variable as an intermediary (macros don't expand inside quotes):
+
+```
+set_local_variable = { name = cmm_tmp value = flag:$setting$ }
+if = {
+	limit = {
+		"variable_map(cmm|local_var:cmm_tmp)" >= 1
+	}
+}
+```
+
 ## Global Settings
 
-[Global settings](Global-Settings) store their value in a **global variable** instead of a country variable. Access it with `global_var:`:
+[Global settings](Global-Settings) store their value in the global-scoped `cmm` variable map. Access it with `"global_variable_map()"`:
 
 ```
 if = {
 	limit = {
-		global_var:cmm_example__global_example_toggle = 1
+		"global_variable_map(cmm|flag:cmm_example__global_example_toggle)" >= 1
 	}
 	# Runs if the global toggle is enabled
 }
@@ -39,10 +50,10 @@ if = {
 
 ## Settings List Fields
 
-Each field in a [settings list](Settings-List) is stored in a country variable following this pattern:
+Each field in a [settings list](Settings-List) is stored in the `cmm` variable map with a compound key:
 
 ```
-var:[Your_Mod_ID]__[Your_Setting_ID]_item_[item_number]_field_[field_slot]
+"variable_map(cmm|flag:[Your_Mod_ID]__[Your_Setting_ID]_item_[item_number]_f[field_slot])"
 ```
 
 - `item_number` -- the item number (1 through `item_count`).
@@ -51,19 +62,61 @@ var:[Your_Mod_ID]__[Your_Setting_ID]_item_[item_number]_field_[field_slot]
 For example, the "enabled" bool field (slot 1) for item 3:
 
 ```
-var:cmm_example__example_list_item_3_field_1
+"variable_map(cmm|flag:cmm_example__example_list_item_3_f1)"
 ```
+
+For [global settings lists](Global-Settings), use `"global_variable_map(cmm|...)"` instead.
+
+When the item number comes from a macro (e.g. inside `cmm_for_each_list_item`), use a local variable:
+
+```
+set_local_variable = { name = cmm_tmp value = flag:cmm_example__example_list_item_$i$_f1 }
+if = {
+	limit = {
+		"variable_map(cmm|local_var:cmm_tmp)" >= 1
+	}
+	# This item's "enabled" field is on
+}
+```
+
+## Reacting to Changes
+
+CMM fires the `cmm_on_setting_changed` on_action after any setting is changed through the UI. This is optional — you only need it if you want to run custom logic when a setting changes.
+
+Hook into it the same way as `cmm_on_mod_registration`:
+
+```
+# In your on_action file:
+cmm_on_setting_changed = {
+	on_actions = {
+		cmm_example_on_setting_changed
+	}
+}
+
+cmm_example_on_setting_changed = {
+	effect = {
+		if = {
+			limit = { var:cmm_changed_setting = flag:cmm_example__example_toggle }
+			# Runs when example_toggle changes
+		}
+	}
+}
+```
+
+- `var:cmm_changed_setting` -- a country variable set to the flag of the setting that changed. Compare it to `flag:[Your_Mod_ID]__[Your_Setting_ID]` to identify which setting was modified.
+
+This works for all auto-apply setting types (toggle, dropdown, numeric, slider, button). Text settings fire their own scripted effect callback. List settings fire the on_action after `cmm_apply_list_change` processes the change.
 
 ## Setting Aliases
 
 You can give a setting an **alias** -- a second variable that mirrors the main setting value. This lets you use a shorter or more meaningful name in your scripts while keeping the CMM internal name intact.
 
 Aliases are:
-- **Synced on menu open** -- every time CMM registration runs, the alias is set to the main variable's current value.
-- **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated.
+- **Synced on menu open** -- every time CMM registration runs, the alias is set to the current value.
+- **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated (via `cmm_on_setting_changed`).
 - **One-way** -- changing the alias variable directly (e.g. `change_variable`) does **not** update the main setting.
 
-Add `cmm_sync_setting_alias` in two places -- your registration effect (syncs on menu open) and your `_on_changed` callback (syncs immediately on UI change):
+Add `cmm_sync_setting_alias` in two places -- your registration effect (syncs on menu open) and your `cmm_on_setting_changed` callback (syncs immediately on UI change):
 
 ```
 # In your registration effect:
@@ -83,13 +136,15 @@ your_mod_register = {
 ```
 
 ```
-# In your _on_changed callback:
-your_mod__my_toggle_on_changed = {
-	scope = country
+# In your on_action file:
+cmm_on_setting_changed = {
+	on_actions = {
+		your_mod_on_setting_changed
+	}
+}
+
+your_mod_on_setting_changed = {
 	effect = {
-		cmm_toggle_bool_setting = {
-			setting = your_mod__my_toggle
-		}
 		cmm_sync_setting_alias = {
 			setting = your_mod__my_toggle
 			alias = your_mod_toggle
@@ -98,7 +153,7 @@ your_mod__my_toggle_on_changed = {
 }
 ```
 
-Now `var:your_mod_toggle` mirrors `var:your_mod__my_toggle`.
+Now `var:your_mod_toggle` mirrors the toggle value.
 
 For list fields, use `cmm_sync_list_field_alias` with a concrete item number for each item:
 
@@ -140,13 +195,9 @@ your_mod_register = {
 ```
 
 ```
-# In your _on_changed Scripted GUI callback:
-your_mod__your_dropdown_on_changed = {
-	scope = country
+# In your cmm_on_setting_changed callback:
+your_mod_on_setting_changed = {
 	effect = {
-		cmm_apply_dropdown_change = {
-			setting = your_mod__your_dropdown
-		}
 		cmm_sync_dropdown_option_alias = {
 			setting = your_mod__your_dropdown
 			index = 2
@@ -182,13 +233,12 @@ cmm_for_each_list_item = {
 
 cmm_example__example_list_each_item = {
 	# $i$ is the resolved item number (1-5)
+	set_local_variable = { name = cmm_tmp value = flag:cmm_example__example_list_item_$i$_f1 }
 	if = {
 		limit = {
-			var:cmm_example__example_list_item_$i$_field_1 = 1  # "enabled" field is on
+			"variable_map(cmm|local_var:cmm_tmp)" >= 1  # "enabled" field is on
 		}
 		# Do something with this item
-		# var:cmm_example__example_list_item_$i$_field_2  (mode, dropdown)
-		# var:cmm_example__example_list_item_$i$_field_3  (weight, numeric)
 	}
 }
 ```
@@ -204,10 +254,11 @@ If you attached values to list items (via `cmm_set_list_item_value`, `cmm_add_se
 ```
 cmm_example__example_list_each_item = {
 	# scope:cmm_list_current_item_value = the attached game object scope
+	set_local_variable = { name = cmm_tmp value = flag:$setting$_item_$i$_f1 }
 	if = {
 		limit = {
 			AND = {
-				var:$setting$_item_$i$_field_1 = 1  # enabled
+				"variable_map(cmm|local_var:cmm_tmp)" >= 1  # enabled
 				scope:cmm_list_current_item_value = building_type:fine_cloth_guild
 			}
 		}

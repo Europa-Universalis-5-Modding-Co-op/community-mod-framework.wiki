@@ -21,19 +21,6 @@ cmm_example_register_mod = {
 - `min_value` / `max_value` -- the allowed range.
 - `step_value` -- how much the value changes per click. Ctrl+click changes by 5x the step, and shift+click jumps to min or max.
 
-Then add the Scripted GUI callback:
+That's it — the numeric stepper works automatically.
 
-```
-cmm_example__example_numeric_on_changed = {
-	scope = country
-
-	effect = {
-		cmm_apply_numeric_change = {
-			setting = cmm_example__example_numeric
-		}
-		# optional custom logic
-	}
-}
-```
-
-- `cmm_apply_numeric_change` -- a CMM-provided helper that handles the value change based on the click modifier.
+To run custom logic when the value changes, see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

@@ -13,14 +13,4 @@ cmm_example_register_mod = {
 }
 ```
 
-Then add the Scripted GUI callback:
-
-```
-cmm_example__example_button_on_changed = {
-	scope = country
-
-	effect = {
-		# The effect to take place once your button is pressed
-	}
-}
-```
+Buttons have no stored value. To run an effect when the button is clicked, hook into `cmm_on_setting_changed` — see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

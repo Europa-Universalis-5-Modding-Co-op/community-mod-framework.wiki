@@ -15,20 +15,8 @@ cmm_example_register_mod = {
 }
 ```
 
-Then add the Scripted GUI callback:
+That's it — the dropdown works automatically.
 
-```
-cmm_example__example_dropdown_on_changed = {
-	scope = country
+Individual dropdown options can have [aliases](Reading-Setting-Values#dropdown-option-aliases) that set a variable when selected, and optional [description tooltips](Localization#dropdown-option-descriptions).
 
-	effect = {
-		cmm_apply_dropdown_change = {
-			setting = cmm_example__example_dropdown
-		}
-	}
-}
-```
-
-- `cmm_apply_dropdown_change` -- a CMM-provided helper that handles selection.
-
-Individual dropdown options can have [aliases](Reading-Setting-Values#dropdown-option-aliases) that set a variable when selected.
+To run custom logic when the selection changes, see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

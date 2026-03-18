@@ -37,6 +37,7 @@
   - [Basic Settings](Reading-Setting-Values#basic-settings)
   - [Global Settings](Reading-Setting-Values#global-settings)
   - [List Fields](Reading-Setting-Values#settings-list-fields)
+  - [Reacting to Changes](Reading-Setting-Values#reacting-to-changes)
   - [Iterating List Items](Reading-Setting-Values#iterating-list-items)
   - [List Item Values](Reading-Setting-Values#list-item-values)
   - [Setting Aliases](Reading-Setting-Values#setting-aliases)

@@ -33,7 +33,7 @@ If you need dynamic visibility or enabled state (evaluated every frame), create 
 
 ```
 # In your on_game_start or registration effect, after cmf_add_action_bar_element:
-cmf_register_action_bar_element_gui = {
+cmf_register_scripted_gui = {
 	element = cmf_action_bar_element_example
 }
 ```

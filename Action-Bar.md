@@ -69,34 +69,6 @@ my_mod_on_callback = {
 
 This is the same callback used by [CMM setting changes](Reading-Setting-Values#reacting-to-changes) and [alert clicks](Custom-Alerts#handling-alert-clicks).
 
-## Optional Scripted GUI
-
-If you need dynamic visibility or enabled state (evaluated every frame), create a Scripted GUI whose name matches the root localization key and register it:
-
-```
-# In your registration effect, after cmf_add_action_bar_element:
-cmf_register_scripted_gui = {
-	element = cmf_action_bar_element_example
-}
-```
-
-```
-# In your scripted GUI file:
-cmf_action_bar_element_example = {
-	scope = country
-
-	is_valid = {
-		# Optional: button is greyed out when this returns false
-	}
-
-	is_shown = {
-		# Optional: button is hidden when this returns false
-	}
-}
-```
-
-No `effect` block is needed -- button clicks are handled via `cmf_on_callback`.
-
 ## Supported Colors
 
 Button colors include: `blue`, `gold`, `gold_dark`, `silver`, `bronze`, `green`, `red`, `dark_red`, `light_red`, `purple`, `dark_purple`, `yellow`, `mid_yellow`, `brown_leather`, `bone`, `grey`, `white`, `paper`, `light_paper`, `turquoise`, `dark_turquoise`, `light_blue`, `mid_blue`, `light_green`, `mid_green`, `mid_red`, `dark_green`, `wood_brown`, `market_green`, `market_blue`, `market_red`, `enemy_red`, `allied_blue`, `intense_brown`, and more.

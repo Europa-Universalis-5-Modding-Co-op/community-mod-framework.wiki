@@ -28,6 +28,7 @@
   - [Button](Button)
   - [Numeric](Numeric)
   - [Slider](Slider)
+- [Advanced Settings](Advanced-Settings)
   - [Text](Text)
   - [Settings List](Settings-List)
     - [Registering a List](Settings-List#registering-a-list)
@@ -45,7 +46,15 @@
   - [Setting Aliases](Reading-Setting-Values#setting-aliases)
   - [Dropdown Option Aliases](Reading-Setting-Values#dropdown-option-aliases)
 - [Global Settings](Global-Settings)
-- [Conditional Visibility](Conditional-Visibility)
 - [Localization](Localization)
+
+</details>
+
+<details open>
+<summary><b>Additional Configuration</b></summary>
+
+- [Conditional Visibility](Conditional-Visibility)
+  - [CMM Settings](Conditional-Visibility#cmm-settings)
+  - [Action Bar Buttons](Conditional-Visibility#action-bar-buttons)
 
 </details>

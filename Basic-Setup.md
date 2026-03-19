@@ -20,6 +20,9 @@ cmf_on_mod_registration = {
 your_mod_on_register = {
 	effect = {
 		your_mod_register = yes
+		# You can split registration into as many effects as you like:
+		# your_mod_register_action_bar = yes
+		# your_mod_register_alerts = yes
 	}
 }
 ```

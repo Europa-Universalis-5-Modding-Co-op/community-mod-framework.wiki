@@ -47,6 +47,34 @@ cmf_remove_action_bar_element = {
 }
 ```
 
+### Show / Hide a Button
+
+Programmatically show or hide a button for the current country without removing it from the registry:
+
+```
+cmf_hide_action_bar_element = {
+	element = cmf_action_bar_element_example
+}
+
+cmf_show_action_bar_element = {
+	element = cmf_action_bar_element_example
+}
+```
+
+### Enable / Disable a Button
+
+Disable a button (shown but greyed out and non-clickable) or re-enable it:
+
+```
+cmf_disable_action_bar_element = {
+	element = cmf_action_bar_element_example
+}
+
+cmf_enable_action_bar_element = {
+	element = cmf_action_bar_element_example
+}
+```
+
 ## Handling Button Clicks
 
 When a player clicks an action bar button, CMF fires the `cmf_on_callback` on_action. To run custom logic, hook into the callback and check `var:cmf_callback`:

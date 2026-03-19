@@ -86,7 +86,7 @@ CMF fires the `cmf_on_callback` on_action after any setting is changed through t
 This is the same unified callback used by [alert clicks](Custom-Alerts#handling-alert-clicks) and [action bar buttons](Action-Bar#handling-button-clicks). Hook into it the same way as `cmm_on_mod_registration`:
 
 ```
-# In your on_action file:
+# In your on_action file (in_game/common/on_action/):
 cmf_on_callback = {
 	on_actions = {
 		cmm_example_on_callback
@@ -136,7 +136,7 @@ your_mod_register = {
 ```
 
 ```
-# In your on_action file:
+# In your on_action file (in_game/common/on_action/):
 cmf_on_callback = {
 	on_actions = {
 		your_mod_on_callback

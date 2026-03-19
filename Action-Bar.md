@@ -80,6 +80,7 @@ cmf_remove_action_bar_element = {
 When a player clicks an action bar button, CMF fires the `cmf_on_callback` on_action. To run custom logic, hook into the callback and check `var:cmf_callback`:
 
 ```
+# In your on_action file (in_game/common/on_action/):
 cmf_on_callback = {
 	on_actions = { my_mod_on_callback }
 }

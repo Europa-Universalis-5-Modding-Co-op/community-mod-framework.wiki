@@ -21,8 +21,8 @@ your_mod_on_register = {
 	effect = {
 		your_mod_register = yes
 		# You can optionally split registration into as many effects as you like:
+		# your_mod_register_cmm_settings = yes
 		# your_mod_register_action_bar = yes
-		# your_mod_register_alerts = yes
 	}
 }
 ```

@@ -136,30 +136,23 @@ your_mod_register = {
 ```
 
 ```
-# In your on_action file (in_game/common/on_action/):
-cmf_on_callback = {
-	on_actions = {
-		your_mod_on_callback
-	}
-}
-
-your_mod_on_callback = {
-	effect = {
-		cmm_sync_setting_alias = {
-			setting = your_mod__my_toggle
-			alias = your_mod_toggle
-		}
+# In your cmf_on_callback handler (scripted effect):
+your_mod_handle_callback = {
+	cmm_sync_setting_alias = {
+		setting = your_mod__my_toggle
+		alias = your_mod_toggle
 	}
 }
 ```
 
 Now `var:your_mod_toggle` mirrors the toggle value.
 
-For list fields, use `cmm_sync_list_field_alias` with a concrete item number for each item:
+For list fields, use `cmm_sync_list_field_alias` with the setting key and the field map key for each item:
 
 ```
 cmm_sync_list_field_alias = {
-	field = your_mod__your_list_item_1_field_1
+	setting = your_mod__your_list
+	field = your_mod__your_list_item_1_f1
 	alias = your_mod_enabled_1
 }
 ```
@@ -195,19 +188,17 @@ your_mod_register = {
 ```
 
 ```
-# In your cmf_on_callback callback:
-your_mod_on_callback = {
-	effect = {
-		cmm_sync_dropdown_option_alias = {
-			setting = your_mod__your_dropdown
-			index = 2
-			alias = using_feature_b
-		}
-		cmm_sync_dropdown_option_alias = {
-			setting = your_mod__your_dropdown
-			index = 3
-			alias = using_feature_c
-		}
+# In your cmf_on_callback handler (scripted effect):
+your_mod_handle_callback = {
+	cmm_sync_dropdown_option_alias = {
+		setting = your_mod__your_dropdown
+		index = 2
+		alias = using_feature_b
+	}
+	cmm_sync_dropdown_option_alias = {
+		setting = your_mod__your_dropdown
+		index = 3
+		alias = using_feature_c
 	}
 }
 ```

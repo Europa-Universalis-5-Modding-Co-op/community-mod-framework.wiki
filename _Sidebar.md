@@ -1,5 +1,7 @@
 ### [Home](Home)
 
+### [Basic Setup](CMF-Basic-Setup)
+
 <details open>
 <summary><b>Features</b></summary>
 

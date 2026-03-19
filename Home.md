@@ -4,6 +4,10 @@ The Community Mod Framework is a shared mod framework for Europa Universalis 5. 
 
 The framework is designed to be invisible when no dependent mods are active.
 
+## Getting Started
+
+See [Basic Setup](CMF-Basic-Setup) for how to hook your mod into CMF.
+
 ## Features
 
 | Feature | Description |

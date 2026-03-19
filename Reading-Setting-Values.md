@@ -147,11 +147,11 @@ your_mod_handle_callback = {
 
 Now `var:your_mod_toggle` mirrors the toggle value.
 
-For list fields, use `cmm_sync_list_field_alias` with the setting key and the field map key for each item:
+This also works for list fields — pass the field map key as `setting`:
 
 ```
-cmm_sync_list_field_alias = {
-	field = your_mod__your_list_i1_f1
+cmm_sync_setting_alias = {
+	setting = your_mod__your_list_i1_f1
 	alias = your_mod_enabled_1
 }
 ```

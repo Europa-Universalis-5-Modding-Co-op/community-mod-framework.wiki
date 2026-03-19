@@ -39,6 +39,7 @@ Use `cmf_suppress` when the engine warns about a variable or flag that is legiti
 
 ## Notes
 
-- `cmf_suppress` handles both directions: it reads (`exists = var:` / `exists = flag:`) and writes (`set_variable`) the name, covering both "set but never used" and "used but never set" warnings.
-- Always wrap calls in `if = { limit = { always = no } }` — do not call `cmf_suppress` at the top level of an effect.
+- `cmf_suppress` handles both "is set but is never used." and "is used but is never set." warnings.
+- Wrapping calls in `if = { limit = { always = no } }` is slightly more efficient since the engine evaluates the condition once instead of per call, but top-level calls work fine too.
+- The engine log states "Use in unused scripted triggers and effects also does not count" — this is false. `cmf_suppress` works correctly even in effects that are never called.
 - Scope: country.

@@ -2,7 +2,7 @@
 <summary><b>General</b></summary>
 
 - [Home](Home)
-- [Basic Setup](CMF-Basic-Setup)
+- [Basic Setup](Basic-Setup)
 
 </details>
 
@@ -27,7 +27,7 @@
 <summary><b>Community Mod Menu</b></summary>
 
 - [CMM Visual Editor](CMM-Visual-Editor)
-- [Basic Setup](Basic-Setup)
+- [CMM Basic Setup](CMM-Basic-Setup)
 - [Registering Settings](Registering-Settings)
   - [Toggle](Toggle)
   - [Dropdown](Dropdown)

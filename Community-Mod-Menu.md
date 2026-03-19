@@ -6,4 +6,4 @@ The Community Mod Menu (CMM) is a shared in-game settings UI that allows multipl
 
 The easiest way to create CMM settings is with the [CMM Visual Editor](CMM-Visual-Editor) -- a browser-based tool that generates all required files with no manual coding.
 
-To set up manually, see [Basic Setup](Basic-Setup).
+To set up manually, see [CMM Basic Setup](CMM-Basic-Setup).

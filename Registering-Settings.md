@@ -1,4 +1,4 @@
-All setting types below are registered inside the registration effect you create during [Basic Setup](Basic-Setup). Most settings work automatically — just register them and CMM handles the UI and value storage.
+All setting types below are registered inside the registration effect you create during [CMM Basic Setup](CMM-Basic-Setup). Most settings work automatically — just register them and CMM handles the UI and value storage.
 
 ![CMM Example Mod](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Example_Mod.png)
 

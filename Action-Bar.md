@@ -27,6 +27,34 @@ l_english:
 | `<root_key>_name` | Tooltip header text |
 | `<root_key>_tooltip` | Tooltip body text |
 
+### Optional Scripted GUI
+
+If you need dynamic visibility or enabled state (evaluated every frame), create a Scripted GUI whose name matches the root localization key and register it:
+
+```
+# In your on_game_start or registration effect, after cmf_add_action_bar_element:
+cmf_register_action_bar_element_gui = {
+	element = cmf_action_bar_element_example
+}
+```
+
+```
+# In your scripted GUI file:
+cmf_action_bar_element_example = {
+	scope = country
+
+	is_valid = {
+		# Optional: button is greyed out when this returns false
+	}
+
+	is_shown = {
+		# Optional: button is hidden when this returns false
+	}
+}
+```
+
+No `effect` block is needed -- button clicks are handled via `cmf_on_callback`.
+
 ## API
 
 ### Register a Button

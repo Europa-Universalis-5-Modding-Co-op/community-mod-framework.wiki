@@ -25,7 +25,7 @@ cmm_example_register_mod = {
 }
 ```
 
-No callback is needed — global settings use auto-apply just like their non-global counterparts. To react to changes, use `cmm_on_setting_changed` — see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).
+No callback is needed — global settings use auto-apply just like their non-global counterparts. To react to changes, use `cmf_on_callback` — see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).
 
 ## Global Settings Lists
 

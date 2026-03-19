@@ -4,7 +4,7 @@ The Action Bar allows mods to add custom buttons to the game. Buttons are config
 
 ## Setup
 
-Each button requires two things: **localization keys** and a **Scripted GUI**.
+Each button requires **localization keys**. A Scripted GUI is optional (only needed for dynamic visibility or enabled state).
 
 ### Localization
 
@@ -27,9 +27,9 @@ l_english:
 | `<root_key>_name` | Tooltip header text |
 | `<root_key>_tooltip` | Tooltip body text |
 
-### Scripted GUI
+### Optional Scripted GUI
 
-Create a Scripted GUI whose name matches the root localization key. The player country is automatically set as the root scope:
+If you need dynamic visibility or enabled state, create a Scripted GUI whose name matches the root localization key. The player country is automatically set as the root scope:
 
 ```
 cmf_action_bar_element_example = {
@@ -42,12 +42,10 @@ cmf_action_bar_element_example = {
 	is_shown = {
 		# Optional: button is hidden when this returns false
 	}
-
-	effect = {
-		# Runs when button is clicked
-	}
 }
 ```
+
+No `effect` block is needed -- button clicks are handled via `cmf_on_callback`.
 
 ## API
 
@@ -68,6 +66,27 @@ cmf_remove_action_bar_element = {
 	element = cmf_action_bar_element_example
 }
 ```
+
+## Handling Button Clicks
+
+When a player clicks an action bar button, CMF fires the `cmf_on_callback` on_action. To run custom logic, hook into the callback and check `var:cmf_callback`:
+
+```
+cmf_on_callback = {
+	on_actions = { my_mod_on_callback }
+}
+
+my_mod_on_callback = {
+	effect = {
+		if = {
+			limit = { var:cmf_callback = flag:cmf_action_bar_element_example }
+			# Runs when the example button is clicked
+		}
+	}
+}
+```
+
+This is the same callback used by [CMM setting changes](Reading-Setting-Values#reacting-to-changes) and [alert clicks](Custom-Alerts#handling-alert-clicks).
 
 ## Supported Colors
 

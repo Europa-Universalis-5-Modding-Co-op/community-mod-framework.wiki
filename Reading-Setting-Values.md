@@ -81,29 +81,29 @@ if = {
 
 ## Reacting to Changes
 
-CMM fires the `cmm_on_setting_changed` on_action after any setting is changed through the UI. This is optional — you only need it if you want to run custom logic when a setting changes.
+CMF fires the `cmf_on_callback` on_action after any setting is changed through the UI. This is optional — you only need it if you want to run custom logic when a setting changes.
 
-Hook into it the same way as `cmm_on_mod_registration`:
+This is the same unified callback used by [alert clicks](Custom-Alerts#handling-alert-clicks) and [action bar buttons](Action-Bar#handling-button-clicks). Hook into it the same way as `cmm_on_mod_registration`:
 
 ```
 # In your on_action file:
-cmm_on_setting_changed = {
+cmf_on_callback = {
 	on_actions = {
-		cmm_example_on_setting_changed
+		cmm_example_on_callback
 	}
 }
 
-cmm_example_on_setting_changed = {
+cmm_example_on_callback = {
 	effect = {
 		if = {
-			limit = { var:cmm_changed_setting = flag:cmm_example__example_toggle }
+			limit = { var:cmf_callback = flag:cmm_example__example_toggle }
 			# Runs when example_toggle changes
 		}
 	}
 }
 ```
 
-- `var:cmm_changed_setting` -- a country variable set to the flag of the setting that changed. Compare it to `flag:[Your_Mod_ID]__[Your_Setting_ID]` to identify which setting was modified.
+- `var:cmf_callback` -- a country variable set to the flag of the target that was interacted with. Compare it to `flag:[Your_Mod_ID]__[Your_Setting_ID]` to identify which setting was modified.
 
 This works for all auto-apply setting types (toggle, dropdown, numeric, slider, button). Text settings fire their own scripted effect callback. List settings fire the on_action after `cmm_apply_list_change` processes the change.
 
@@ -113,10 +113,10 @@ You can give a setting an **alias** -- a second variable that mirrors the main s
 
 Aliases are:
 - **Synced on menu open** -- every time CMM registration runs, the alias is set to the current value.
-- **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated (via `cmm_on_setting_changed`).
+- **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated (via `cmf_on_callback`).
 - **One-way** -- changing the alias variable directly (e.g. `change_variable`) does **not** update the main setting.
 
-Add `cmm_sync_setting_alias` in two places -- your registration effect (syncs on menu open) and your `cmm_on_setting_changed` callback (syncs immediately on UI change):
+Add `cmm_sync_setting_alias` in two places -- your registration effect (syncs on menu open) and your `cmf_on_callback` callback (syncs immediately on UI change):
 
 ```
 # In your registration effect:
@@ -137,13 +137,13 @@ your_mod_register = {
 
 ```
 # In your on_action file:
-cmm_on_setting_changed = {
+cmf_on_callback = {
 	on_actions = {
-		your_mod_on_setting_changed
+		your_mod_on_callback
 	}
 }
 
-your_mod_on_setting_changed = {
+your_mod_on_callback = {
 	effect = {
 		cmm_sync_setting_alias = {
 			setting = your_mod__my_toggle
@@ -195,8 +195,8 @@ your_mod_register = {
 ```
 
 ```
-# In your cmm_on_setting_changed callback:
-your_mod_on_setting_changed = {
+# In your cmf_on_callback callback:
+your_mod_on_callback = {
 	effect = {
 		cmm_sync_dropdown_option_alias = {
 			setting = your_mod__your_dropdown

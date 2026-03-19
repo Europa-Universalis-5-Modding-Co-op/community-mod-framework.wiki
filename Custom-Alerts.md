@@ -4,7 +4,7 @@ The Custom Alerts system allows mods to display dynamic, dismissable notificatio
 
 ## Setup
 
-Each alert requires two things: **localization keys** and a **Scripted GUI**.
+Each alert requires **localization keys**. No scripted GUI is needed.
 
 ### Localization
 
@@ -26,22 +26,6 @@ l_english:
 | `<root_key>_icon` | Text icon (e.g. `@advance!`) |
 | `<root_key>_name` | Tooltip header text |
 | `<root_key>_tooltip` | Tooltip body text |
-
-### Scripted GUI
-
-Create a Scripted GUI whose name matches the root localization key. This runs when the player clicks the alert:
-
-```
-cmf_alert_example = {
-	scope = country
-
-	effect = {
-		# Your custom code runs when player clicks the alert
-	}
-}
-```
-
-The player country is automatically set as the root scope.
 
 ## API
 
@@ -71,8 +55,29 @@ cmf_is_alert_active = {
 }
 ```
 
+## Handling Alert Clicks
+
+When a player left-clicks an alert, CMF automatically removes it and fires the `cmf_on_callback` on_action. To run custom logic when an alert is clicked, hook into the callback and check `var:cmf_callback`:
+
+```
+cmf_on_callback = {
+	on_actions = { my_mod_on_callback }
+}
+
+my_mod_on_callback = {
+	effect = {
+		if = {
+			limit = { var:cmf_callback = flag:cmf_alert_example }
+			# Runs when the example alert is clicked
+		}
+	}
+}
+```
+
+This is the same callback used by [CMM setting changes](Reading-Setting-Values#reacting-to-changes) and [action bar buttons](Action-Bar#handling-button-clicks).
+
 ## Notes
 
 - Alerts are stored in a country-scoped variable list (`cmf_active_alerts`).
 - Players can dismiss alerts by right-clicking them.
-- Clicking an alert executes its Scripted GUI and then removes it.
+- Left-clicking an alert removes it and fires `cmf_on_callback`.

@@ -83,7 +83,7 @@ if = {
 
 CMF fires the `cmf_on_callback` on_action after any setting is changed through the UI. This is optional — you only need it if you want to run custom logic when a setting changes.
 
-This is the same unified callback used by [alert clicks](Custom-Alerts#handling-alert-clicks) and [action bar buttons](Action-Bar#handling-button-clicks). Hook into it the same way as `cmm_on_mod_registration`:
+This is the same unified callback used by [alert clicks](Custom-Alerts#handling-alert-clicks) and [action bar buttons](Action-Bar#handling-button-clicks). Hook into it the same way as `cmf_on_mod_registration`:
 
 ```
 # In your on_action file (in_game/common/on_action/):

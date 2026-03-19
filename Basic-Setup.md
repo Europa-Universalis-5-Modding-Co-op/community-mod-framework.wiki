@@ -21,7 +21,7 @@ cmm_example_register_mod = { # The setup effect you create
 Secondly, create an `on_action` file such as `cmf-example-mod/in_game/common/on_action/cmm_example_on_action.txt`:
 
 ```
-cmm_on_mod_registration = {
+cmf_on_mod_registration = {
 	on_actions = {
 		cmm_example_on_register_mod    # The on_action you create below.
 	}
@@ -34,7 +34,7 @@ cmm_example_on_register_mod = {
 }
 ```
 
-- `cmm_on_mod_registration` -- the `on_action` provided by CMM. This is how CMM will know to run your registration effect.
+- `cmf_on_mod_registration` -- the `on_action` provided by CMM. This is how CMM will know to run your registration effect.
 - `cmm_example_on_register_mod` -- your on_action that runs your registration effect. Can be named whatever you want.
 - `cmm_example_register_mod` -- the effect we created above. Must match the name you chose before.
 

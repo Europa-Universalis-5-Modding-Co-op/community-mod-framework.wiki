@@ -4,7 +4,7 @@ The Action Bar allows mods to add custom buttons to the game. Buttons are config
 
 ## Setup
 
-Each button requires **localization keys**. A Scripted GUI is optional (only needed for dynamic visibility or enabled state).
+Each button requires **localization keys**. No Scripted GUI is needed.
 
 ### Localization
 
@@ -26,26 +26,6 @@ l_english:
 | `<root_key>_icon` | Text icon (e.g. `@legitimacy!`) |
 | `<root_key>_name` | Tooltip header text |
 | `<root_key>_tooltip` | Tooltip body text |
-
-### Optional Scripted GUI
-
-If you need dynamic visibility or enabled state, create a Scripted GUI whose name matches the root localization key. The player country is automatically set as the root scope:
-
-```
-cmf_action_bar_element_example = {
-	scope = country
-
-	is_valid = {
-		# Optional: button is greyed out when this returns false
-	}
-
-	is_shown = {
-		# Optional: button is hidden when this returns false
-	}
-}
-```
-
-No `effect` block is needed -- button clicks are handled via `cmf_on_callback`.
 
 ## API
 

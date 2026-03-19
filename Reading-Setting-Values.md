@@ -151,7 +151,6 @@ For list fields, use `cmm_sync_list_field_alias` with the setting key and the fi
 
 ```
 cmm_sync_list_field_alias = {
-	setting = your_mod__your_list
 	field = your_mod__your_list_i1_f1
 	alias = your_mod_enabled_1
 }

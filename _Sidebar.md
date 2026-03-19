@@ -1,6 +1,10 @@
-### [Home](Home)
+<details open>
+<summary><b>General</b></summary>
 
-### [Basic Setup](CMF-Basic-Setup)
+- [Home](Home)
+- [Basic Setup](CMF-Basic-Setup)
+
+</details>
 
 <details open>
 <summary><b>Features</b></summary>

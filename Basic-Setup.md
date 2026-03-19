@@ -4,43 +4,13 @@ You can always use any file name you want, but they must be placed in the correc
 
 > **Tip:** If you prefer not to write code by hand, use the [CMM Visual Editor](CMM-Visual-Editor) instead.
 
-## Registration Effect
+## Registration Hook
 
-First, create an effect file such as `cmf-example-mod/in_game/common/scripted_effects/cmm_example_effects.txt`:
-
-```
-cmm_example_register_mod = { # The setup effect you create
-	# This will be where you register your settings
-}
-```
-
-- `cmm_example_register_mod` -- this is your registration effect and can be named whatever you want.
-
-## On Action Hook
-
-Secondly, create an `on_action` file such as `cmf-example-mod/in_game/common/on_action/cmm_example_on_action.txt`:
-
-```
-cmf_on_mod_registration = {
-	on_actions = {
-		cmm_example_on_register_mod    # The on_action you create below.
-	}
-}
-
-cmm_example_on_register_mod = {
-	effect = {
-		cmm_example_register_mod = yes # The registration effect you created previously.
-	}
-}
-```
-
-- `cmf_on_mod_registration` -- the `on_action` provided by CMM. This is how CMM will know to run your registration effect.
-- `cmm_example_on_register_mod` -- your on_action that runs your registration effect. Can be named whatever you want.
-- `cmm_example_register_mod` -- the effect we created above. Must match the name you chose before.
+Follow the [CMF Basic Setup](CMF-Basic-Setup) to create your registration effect and on_action hook. CMM settings are registered inside the same `cmf_on_mod_registration` hook alongside any other CMF features.
 
 ## Localization File
 
-Then create a **Localization** file for your settings:
+Create a **Localization** file for your settings:
 
 - `cmf-example-mod/main_menu/localization/english/cmm_example_mod_l_english.yml`
 

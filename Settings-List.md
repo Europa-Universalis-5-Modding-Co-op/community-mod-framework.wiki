@@ -23,7 +23,7 @@ cmm_example_register_mod = {
 
 ### How Ordering Works
 
-Each item has a **stable identity number** (1 through `item_count`) that never changes. Field values are stored against this number — the value for item 1's first field is always keyed as `flag:mod__list_item_1_f1` regardless of where it appears on screen.
+Each item has a **stable identity number** (1 through `item_count`) that never changes. Field values are stored against this number — the value for item 1's first field is always keyed as `flag:mod__list_i1_f1` regardless of where it appears on screen.
 
 Reordering only changes a separate **display order list**. When a player moves item 3 to the top, the field values stay in place — only the display list is rearranged.
 
@@ -120,7 +120,7 @@ cmm_example_register_mod = {
 }
 ```
 
-The display name in the CMM menu comes from the localization key (`[Your_Mod_ID]__[Your_Setting_ID]_item_[index]_name`) and is independent of the attached value. See [Reading Setting Values](Reading-Setting-Values#list-item-values) for how to access item values during iteration.
+The display name in the CMM menu comes from the localization key (`[Your_Mod_ID]__[Your_Setting_ID]_i[index]_name`) and is independent of the attached value. See [Reading Setting Values](Reading-Setting-Values#list-item-values) for how to access item values during iteration.
 
 ## Registering a List from a Game List
 
@@ -180,7 +180,7 @@ cmm_example_register_mod = {
 }
 ```
 
-Row labels use the `[Mod_ID]__[Setting_ID]_item_[N]_name` localization key pattern.
+Row labels use the `[Mod_ID]__[Setting_ID]_i[N]_name` localization key pattern.
 
 ### Key rules for the dynamic API
 

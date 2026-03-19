@@ -53,7 +53,7 @@ if = {
 Each field in a [settings list](Settings-List) is stored in the `cmm` variable map with a compound key:
 
 ```
-"variable_map(cmm|flag:[Your_Mod_ID]__[Your_Setting_ID]_item_[item_number]_f[field_slot])"
+"variable_map(cmm|flag:[Your_Mod_ID]__[Your_Setting_ID]_i[item_number]_f[field_slot])"
 ```
 
 - `item_number` -- the item number (1 through `item_count`).
@@ -62,7 +62,7 @@ Each field in a [settings list](Settings-List) is stored in the `cmm` variable m
 For example, the "enabled" bool field (slot 1) for item 3:
 
 ```
-"variable_map(cmm|flag:cmm_example__example_list_item_3_f1)"
+"variable_map(cmm|flag:cmm_example__example_list_i3_f1)"
 ```
 
 For [global settings lists](Global-Settings), use `"global_variable_map(cmm|...)"` instead.
@@ -70,7 +70,7 @@ For [global settings lists](Global-Settings), use `"global_variable_map(cmm|...)
 When the item number comes from a macro (e.g. inside `cmm_for_each_list_item`), use a local variable:
 
 ```
-set_local_variable = { name = cmm_tmp value = flag:cmm_example__example_list_item_$i$_f1 }
+set_local_variable = { name = cmm_tmp value = flag:cmm_example__example_list_i$i$_f1 }
 if = {
 	limit = {
 		"variable_map(cmm|local_var:cmm_tmp)" >= 1
@@ -152,7 +152,7 @@ For list fields, use `cmm_sync_list_field_alias` with the setting key and the fi
 ```
 cmm_sync_list_field_alias = {
 	setting = your_mod__your_list
-	field = your_mod__your_list_item_1_f1
+	field = your_mod__your_list_i1_f1
 	alias = your_mod_enabled_1
 }
 ```
@@ -224,7 +224,7 @@ cmm_for_each_list_item = {
 
 cmm_example__example_list_each_item = {
 	# $i$ is the resolved item number (1-5)
-	set_local_variable = { name = cmm_tmp value = flag:cmm_example__example_list_item_$i$_f1 }
+	set_local_variable = { name = cmm_tmp value = flag:cmm_example__example_list_i$i$_f1 }
 	if = {
 		limit = {
 			"variable_map(cmm|local_var:cmm_tmp)" >= 1  # "enabled" field is on
@@ -245,7 +245,7 @@ If you attached values to list items (via `cmm_set_list_item_value`, `cmm_add_se
 ```
 cmm_example__example_list_each_item = {
 	# scope:cmm_list_current_item_value = the attached game object scope
-	set_local_variable = { name = cmm_tmp value = flag:$setting$_item_$i$_f1 }
+	set_local_variable = { name = cmm_tmp value = flag:$setting$_i$i$_f1 }
 	if = {
 		limit = {
 			AND = {

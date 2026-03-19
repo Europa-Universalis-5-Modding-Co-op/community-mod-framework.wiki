@@ -71,7 +71,7 @@ Settings lists require several additional localization keys:
 | Key Pattern | Description |
 |-------------|-------------|
 | `[Mod_ID]__[Setting_ID]_item_column_name` | Item column header |
-| `[Mod_ID]__[Setting_ID]_item_[index]_name` | Row labels |
+| `[Mod_ID]__[Setting_ID]_i[index]_name` | Row labels |
 | `[Mod_ID]__[Setting_ID]__[Field_ID]_name` | Field column labels |
 | `[Mod_ID]__[Setting_ID]__[Field_ID]_option_[index]_name` | Dropdown field options |
 
@@ -87,11 +87,11 @@ l_english:
  cmm_example__example_list_item_column_name: "Item"
 
  # Row labels (one per item, 1-indexed)
- cmm_example__example_list_item_1_name: "Item A"
- cmm_example__example_list_item_2_name: "Item B"
- cmm_example__example_list_item_3_name: "Item C"
- cmm_example__example_list_item_4_name: "Item D"
- cmm_example__example_list_item_5_name: "Item E"
+ cmm_example__example_list_i1_name: "Item A"
+ cmm_example__example_list_i2_name: "Item B"
+ cmm_example__example_list_i3_name: "Item C"
+ cmm_example__example_list_i4_name: "Item D"
+ cmm_example__example_list_i5_name: "Item E"
 
  # Field column labels
  cmm_example__example_list__enabled_name: "Enabled"

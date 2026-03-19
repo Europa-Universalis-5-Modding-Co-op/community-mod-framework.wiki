@@ -19,6 +19,7 @@
   - [API](Action-Bar#api)
   - [Handling Clicks](Action-Bar#handling-button-clicks)
 - [is_host Trigger](is_host-Trigger)
+- [Warning Suppression](Warning-Suppression)
 - [Community Mod Toolkit](Community-Mod-Toolkit)
 
 </details>

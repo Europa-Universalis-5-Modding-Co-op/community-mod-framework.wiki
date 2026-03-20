@@ -3,6 +3,7 @@
 
 - [Home](Home)
 - [Basic Setup](Basic-Setup)
+- [IDE Setup](IDE-Setup)
 
 </details>
 

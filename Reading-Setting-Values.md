@@ -145,7 +145,7 @@ your_mod_handle_callback = {
 }
 ```
 
-Now `var:your_mod_toggle` mirrors the toggle value.
+Now `var:your_mod_toggle` mirrors the toggle value (0 or 1).
 
 This also works for list fields — pass the field map key as `setting`:
 
@@ -155,6 +155,48 @@ cmm_sync_setting_alias = {
 	alias = your_mod_enabled_1
 }
 ```
+
+### Bool Aliases
+
+For toggle settings, you can use `cmm_sync_bool_alias` instead of `cmm_sync_setting_alias`. It **sets** the alias variable when the toggle is on and **removes** it when the toggle is off, so you can check it with `has_variable`:
+
+```
+# In your registration effect:
+your_mod_register = {
+	cmm_register_bool_setting = {
+		mod_id = your_mod
+		setting_id = my_toggle
+		tab_id = general
+		group_id = settings
+		default_value = 1
+	}
+	cmm_sync_bool_alias = {
+		setting = your_mod__my_toggle
+		alias = your_mod_toggle
+	}
+}
+```
+
+```
+# In your cmf_on_callback handler (scripted effect):
+your_mod_handle_callback = {
+	cmm_sync_bool_alias = {
+		setting = your_mod__my_toggle
+		alias = your_mod_toggle
+	}
+}
+```
+
+Then check the toggle anywhere:
+
+```
+if = {
+	limit = { has_variable = your_mod_toggle }
+	# Toggle is enabled
+}
+```
+
+`cmm_sync_setting_alias` also works for bools — it copies the numeric value (0 or 1) to the alias, which you read with `var:alias`. Use `cmm_sync_bool_alias` when you prefer the `has_variable` pattern.
 
 ### Dropdown Option Aliases
 

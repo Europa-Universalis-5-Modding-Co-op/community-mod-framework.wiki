@@ -15,6 +15,7 @@ See [Basic Setup](Basic-Setup) for how to hook your mod into CMF.
 | [Community Mod Menu](Community-Mod-Menu) | Shared in-game settings UI for mods |
 | [Custom Alerts](Custom-Alerts) | Dynamic, dismissable alerts in the in-game alert bar |
 | [Action Bar](Action-Bar) | Custom action bar with configurable buttons |
+| [Yearly Human Country Pulse](Yearly-Human-Country-Pulse) | Yearly on_action for each human player's country |
 | [is_host Trigger](is_host-Trigger) | Trigger to check if the current country is controlled by the host |
 | [Community Mod Toolkit](Community-Mod-Toolkit) | Development tools for EU5 mod authors |
 

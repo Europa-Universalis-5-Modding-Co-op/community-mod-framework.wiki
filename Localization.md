@@ -13,14 +13,14 @@ Key format: `[Your_Mod_ID]_name`
 
 ## Tab, Group, & Setting Names
 
-These all follow the same format: `[Your_Mod_ID]__[ID]_name`
+Tabs and settings follow the format `[Your_Mod_ID]__[ID]_name`. Groups are scoped per-tab and follow `[Your_Mod_ID]__[Tab_ID]__[Group_ID]_name`.
 
 ```yaml
 l_english:
  # ...
- cmm_example__general_name: "General"                   # Tab name
- cmm_example__general_toggles_name: "Toggles"           # Group name
- cmm_example__example_toggle_name: "Example Toggle"     # Setting name
+ cmm_example__general_name: "General"                            # Tab name
+ cmm_example__general__general_toggles_name: "Toggles"           # Group name
+ cmm_example__example_toggle_name: "Example Toggle"              # Setting name
 ```
 
 Where in this example:
@@ -112,8 +112,8 @@ The format is identical to names, with `_desc` instead of `_name`:
 
 ```yaml
 l_english:
- cmm_example_desc: "An example reference mod for CMM."          # Mod description
- cmm_example__general_desc: "General purpose settings."          # Tab description
- cmm_example__general_toggles_desc: "All toggle settings."       # Group description
- cmm_example__example_toggle_desc: "An example toggle setting."  # Setting description
+ cmm_example_desc: "An example reference mod for CMM."                   # Mod description
+ cmm_example__general_desc: "General purpose settings."                   # Tab description
+ cmm_example__general__general_toggles_desc: "All toggle settings."       # Group description
+ cmm_example__example_toggle_desc: "An example toggle setting."           # Setting description
 ```

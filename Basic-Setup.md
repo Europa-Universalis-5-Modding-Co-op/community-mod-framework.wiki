@@ -32,7 +32,7 @@ your_mod_on_register = {
 
 ## Yearly Human Country Pulse
 
-CMF also provides `cmf_yearly_human_country_pulse`, a yearly on_action that fires once per year for each human player's country. This is more efficient than each mod individually checking `is_ai = no` in `yearly_country_pulse`.
+CMF also provides `cmf_yearly_human_country_pulse`, a yearly on_action that fires once per year for each human player's country. This is slightly more efficient than each mod individually checking `is_ai = no` in `yearly_country_pulse`.
 
 Hook into it the same way as `cmf_on_mod_registration`:
 

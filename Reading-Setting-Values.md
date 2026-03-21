@@ -253,6 +253,30 @@ if = {
 }
 ```
 
+## Non-Resettable Settings
+
+By default, the "Reset to Defaults" button resets all registered settings to their default values. To exclude a setting from reset, call `cmm_set_no_reset` after its registration:
+
+```
+cmm_register_bool_setting = {
+	mod_id = your_mod
+	setting_id = critical_toggle
+	tab_id = general
+	group_id = settings
+	default_value = 1
+}
+cmm_set_no_reset = {
+	mod_id = your_mod
+	setting_id = critical_toggle
+}
+```
+
+The setting keeps its current value when the player presses Reset to Defaults. This is intended for settings that should not be accidentally changed once configured.
+
+- Works with all setting types (toggle, dropdown, numeric, slider, text, settings list).
+- Works with both local and global settings.
+- The setting can still be changed manually through the UI — only the reset button is affected.
+
 ## Iterating List Items
 
 CMM provides `cmm_for_each_list_item` to iterate over all items in a list. It calls your effect with `$i$` set to each item number in the current order (respecting any reordering the player has done).

@@ -53,6 +53,7 @@
   - [List Item Values](Reading-Setting-Values#list-item-values)
   - [Setting Aliases](Reading-Setting-Values#setting-aliases)
   - [Dropdown Option Aliases](Reading-Setting-Values#dropdown-option-aliases)
+  - [Non-Resettable Settings](Reading-Setting-Values#non-resettable-settings)
 - [Global Settings](Global-Settings)
 - [Localization](Localization)
 

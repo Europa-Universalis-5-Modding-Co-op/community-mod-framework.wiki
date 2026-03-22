@@ -198,6 +198,10 @@ if = {
 
 `cmm_sync_setting_alias` also works for bools — it copies the numeric value (0 or 1) to the alias, which you read with `var:alias`. Use `cmm_sync_bool_alias` when you prefer the `has_variable` pattern.
 
+### Inverted Bool Aliases
+
+`cmm_sync_bool_alias_inverted` works identically to `cmm_sync_bool_alias` but with reversed logic — it **removes** the alias when the toggle is on and **sets** it when off.
+
 ### Dropdown Option Aliases
 
 You can assign an alias to individual [dropdown](Dropdown) options. When that option is selected, a variable with the alias name is set. When a different option is selected, the alias variable is removed. This lets you check which option is active with `has_variable`.

@@ -25,7 +25,7 @@ l_english:
 | `<root_key>_name` | Tooltip header text |
 | `<root_key>_tooltip` | Tooltip body text |
 
-> **Note:** You may optionally add a self-referential root key (`cmf_alert_example: "cmf_alert_example"`) to suppress warnings from the Paradox Language Tools IDE plugin, but it is not required by the game engine.
+> **Note:** You may optionally add a self-referential root key (`cmf_alert_example: "cmf_alert_example"`) to suppress warnings from the Paradox Language Tools plugin, but it is not required by EU5/won't throw any warnings/errors without it.
 
 ## API
 

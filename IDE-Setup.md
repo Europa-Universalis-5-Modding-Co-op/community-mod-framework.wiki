@@ -4,11 +4,11 @@ Since CMF is a dependency mod, the [Paradox Language Support](https://github.com
 
 1. Press **Ctrl+Alt+M** to open the Paradox Language Support mod settings dialog.
 
-![Paradox Language Support settings dialog](images/ide-setup-settings-dialog.png)
+![Paradox Language Support settings dialog](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/CMF_Intellij_PLT_Mod_Dependencies.png)
 
 2. Click the **Mod Dependencies** dropdown to expand it.
 
-![Mod Dependencies dropdown](images/ide-setup-mod-dependencies.png)
+![Mod Dependencies dropdown](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/CMF_Intellij_PLT_Add_Dependency.png)
 
 3. Click the **+** button to add a new dependency.
 

@@ -12,7 +12,6 @@ Create localization keys following this pattern, where `<root_key>` is your aler
 
 ```yaml
 l_english:
- cmf_alert_example: "cmf_alert_example"
  cmf_alert_example_color: "orange"
  cmf_alert_example_icon: "@advance!"
  cmf_alert_example_name: "Some Alert"
@@ -21,11 +20,12 @@ l_english:
 
 | Key | Description |
 |-----|-------------|
-| `<root_key>` | Must be self-referential (key and value are the same) |
 | `<root_key>_color` | Alert color: `blue`, `orange`, `red`, `red_war`, `black`, `yellow`, `green`, or `purple` |
 | `<root_key>_icon` | Text icon (e.g. `@advance!`) |
 | `<root_key>_name` | Tooltip header text |
 | `<root_key>_tooltip` | Tooltip body text |
+
+> **Note:** You may optionally add a self-referential root key (`cmf_alert_example: "cmf_alert_example"`) to suppress warnings from the Paradox Language Tools IDE plugin, but it is not required by the game engine.
 
 ## API
 

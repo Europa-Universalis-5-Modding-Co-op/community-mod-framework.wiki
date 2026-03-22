@@ -2,32 +2,7 @@ The Custom Alerts system allows mods to display dynamic, dismissable notificatio
 
 ![Custom Alerts](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/CMF_Custom_Alerts.png)
 
-## Setup
-
-Each alert requires **localization keys**. No scripted GUI is needed.
-
-### Localization
-
-Create localization keys following this pattern, where `<root_key>` is your alert identifier:
-
-```yaml
-l_english:
- cmf_alert_example_color: "orange"
- cmf_alert_example_icon: "@advance!"
- cmf_alert_example_name: "Some Alert"
- cmf_alert_example_tooltip: "This is a dynamic custom alert."
-```
-
-| Key | Description |
-|-----|-------------|
-| `<root_key>_color` | Alert color: `blue`, `orange`, `red`, `red_war`, `black`, `yellow`, `green`, or `purple` |
-| `<root_key>_icon` | Text icon (e.g. `@advance!`) |
-| `<root_key>_name` | Tooltip header text |
-| `<root_key>_tooltip` | Tooltip body text |
-
-> **Note:** You may optionally add a self-referential root key (`cmf_alert_example: "cmf_alert_example"`) to suppress warnings from the Paradox Language Tools plugin, but it is not required by EU5, and won't throw any warnings/errors in log without it.
-
-## API
+## Use
 
 All effects require **country scope**.
 
@@ -55,7 +30,7 @@ cmf_is_alert_active = {
 }
 ```
 
-## Handling Alert Clicks
+### Handling Alert Clicks
 
 When a player left-clicks an alert, CMF automatically removes it and fires the `cmf_on_callback` on_action. To run custom logic when an alert is clicked, hook into the callback and check `var:cmf_callback`:
 
@@ -76,6 +51,27 @@ my_mod_on_callback = {
 ```
 
 This is the same callback used by [CMM setting changes](Reading-Setting-Values#reacting-to-changes) and [action bar buttons](Action-Bar#handling-button-clicks).
+
+### Localization
+
+Create localization keys following this pattern, where `<root_key>` is your alert identifier:
+
+```yaml
+l_english:
+ cmf_alert_example_color: "orange"
+ cmf_alert_example_icon: "@advance!"
+ cmf_alert_example_name: "Some Alert"
+ cmf_alert_example_tooltip: "This is a dynamic custom alert."
+```
+
+| Key | Description |
+|-----|-------------|
+| `<root_key>_color` | Alert color: `blue`, `orange`, `red`, `red_war`, `black`, `yellow`, `green`, or `purple` |
+| `<root_key>_icon` | Text icon (e.g. `@advance!`) |
+| `<root_key>_name` | Tooltip header text |
+| `<root_key>_tooltip` | Tooltip body text |
+
+> **Note:** You may optionally add a self-referential root key (`cmf_alert_example: "cmf_alert_example"`) to suppress warnings from the Paradox Language Tools plugin, but it is not required by EU5, and won't throw any warnings/errors in log without it.
 
 ## Notes
 

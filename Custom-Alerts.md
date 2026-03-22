@@ -31,10 +31,10 @@ l_english:
 
 All effects require **country scope**.
 
-### Add an Alert
+### Show an Alert
 
 ```
-cmf_add_alert = {
+cmf_show_alert = {
 	alert = cmf_alert_example
 }
 ```

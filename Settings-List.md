@@ -72,6 +72,22 @@ After registering the list, register one or more fields. Each field becomes a co
 	}
 ```
 
+**Slider field** (compact slider column):
+
+```
+	cmm_register_list_slider_field = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = intensity
+		default_value = 50
+		min_value = 0
+		max_value = 100
+		step_value = 5
+	}
+```
+
+Same parameters as numeric. Renders as a draggable slider track instead of +/- buttons. Click anywhere on the track to set the value; use the +/- buttons on the sides for fine tuning (Ctrl = 5x, Shift = min/max). Shift+click the track to apply the current row's value to all rows.
+
 ## List Scripted GUI
 
 Settings lists require a Scripted GUI callback (unlike other setting types which use auto-apply):

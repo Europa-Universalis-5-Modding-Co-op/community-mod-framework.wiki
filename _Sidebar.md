@@ -19,7 +19,7 @@
   - [Setup](Action-Bar#setup)
   - [API](Action-Bar#api)
   - [Handling Clicks](Action-Bar#handling-button-clicks)
-- [cmf_yearly_human_country_pulse Hook](cmf_yearly_human_country_pulse-Hook)
+- [Player Country Hooks](Player-Country-Hooks)
 - [is_host Trigger](is_host-Trigger)
 - [cmf_suppress Effect](Warning-Suppression)
 - [Community Mod Toolkit](Community-Mod-Toolkit)

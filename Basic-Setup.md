@@ -36,6 +36,6 @@ Then create a **localization** file for your mod:
 
 ## Next Steps
 
-- [Community Mod Menu](CMM-Basic-Setup) -- setting up CMM settings (tabs, groups, setting types)
+- [Community Mod Menu](CMM-Basic-Setup) -- setting up CMM settings (tabs, groups, setting types). Or use the **[CMM Visual Editor](CMM-Visual-Editor)** to generate all CMM files automatically.
 - [Custom Alerts](Custom-Alerts) -- dynamic alert notifications
 - [Action Bar](Action-Bar) -- custom action bar buttons

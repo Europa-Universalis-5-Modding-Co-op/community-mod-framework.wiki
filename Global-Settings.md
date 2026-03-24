@@ -1,4 +1,4 @@
-Global settings are stored in global variable maps instead of country variable maps, making them shared across all players. In multiplayer, only the host can edit global settings.
+Global settings are stored in global variable maps instead of country variable maps, making them shared across all players. In multiplayer, only the host can edit global settings. The **[CMM Visual Editor](CMM-Visual-Editor)** supports creating global settings — just toggle the "Global" option when adding a setting.
 
 Every setting type (except text) has a global variant:
 

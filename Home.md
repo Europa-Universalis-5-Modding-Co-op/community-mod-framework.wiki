@@ -6,13 +6,14 @@ The framework is designed to be invisible when no dependent mods are active.
 
 ## Getting Started
 
-See [Basic Setup](Basic-Setup) for how to hook your mod into CMF.
+The fastest way to get started with CMM settings is the [CMM Visual Editor](CMM-Visual-Editor) — a browser-based tool that generates all required files with no manual coding. For manual setup, see [Basic Setup](Basic-Setup).
 
 ## Features
 
 | Feature | Description |
 |---------|-------------|
 | [Community Mod Menu](Community-Mod-Menu) | Shared in-game settings UI for mods |
+| [CMM Visual Editor](CMM-Visual-Editor) | Browser-based tool for creating CMM settings without writing code |
 | [Custom Alerts](Custom-Alerts) | Dynamic, dismissable alerts in the in-game alert bar |
 | [Action Bar](Action-Bar) | Custom action bar with configurable buttons |
 | [Player Country Hooks](Player-Country-Hooks) | Yearly and monthly on_actions for each human player's country |

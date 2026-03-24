@@ -21,6 +21,6 @@ See [Basic Setup](Basic-Setup) for how to hook your mod into CMF.
 
 ## Links
 
-- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3605358788)
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3691154596)
 - [GitHub Repository](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework)
 - [Example Mod (GitHub)](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/tree/main/submods/cmf-example-mod)

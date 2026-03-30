@@ -4,13 +4,13 @@ CMF provides shared on_action hooks. Hook into them the same way as `cmf_on_mod_
 
 Vanilla `on_game_start` fires before the country selection screen, so player-scoped effects (`is_ai = no`) don't work there because no country has been selected yet.
 
-### on_game_started_after_lobby
+### on_game_start_after_lobby
 
 Fires once on a **new game** when the in-game UI is created, after the player has selected their country. Use this for one-time setup that needs the map and countries loaded (changing cultures, religions, nations, etc.).
 
 ```
 # in_game/common/on_action/your_on_actions.txt
-on_game_started_after_lobby = {
+on_game_start_after_lobby = {
 	on_actions = {
 		your_mod_on_new_game
 	}

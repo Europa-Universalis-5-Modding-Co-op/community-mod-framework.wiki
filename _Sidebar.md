@@ -20,7 +20,7 @@
   - [API](Action-Bar#api)
   - [Handling Clicks](Action-Bar#handling-button-clicks)
 - [On-Action Hooks](On-Action-Hooks)
-  - [on_game_started_after_lobby](On-Action-Hooks#on_game_started_after_lobby)
+  - [on_game_start_after_lobby](On-Action-Hooks#on_game_start_after_lobby)
   - [on_game_load](On-Action-Hooks#on_game_load)
   - [on_game_load_after_lobby](On-Action-Hooks#on_game_load_after_lobby)
   - [cmf_yearly_human_country_pulse](On-Action-Hooks#yearly)

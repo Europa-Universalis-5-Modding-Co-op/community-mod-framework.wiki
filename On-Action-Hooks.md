@@ -42,6 +42,25 @@ your_mod_on_save_loaded = {
 }
 ```
 
+### on_game_load_after_lobby
+
+Fires every time a **save game is loaded**, only after the player has passed the country selection screen. Does not fire on new games or when loading a save to the country selection screen.
+
+```
+# in_game/common/on_action/your_on_actions.txt
+on_game_load_after_lobby = {
+	on_actions = {
+		your_mod_on_save_loaded_after_lobby
+	}
+}
+
+your_mod_on_save_loaded_after_lobby = {
+	effect = {
+		# Runs on every save load, only after passing country selection
+	}
+}
+```
+
 ## Recurring Hooks
 
 These are slightly more efficient than each mod individually checking `is_ai = no`.

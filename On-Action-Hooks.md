@@ -2,23 +2,28 @@ CMF provides shared on_action hooks. Hook into them the same way as `cmf_on_mod_
 
 ## Game Start & Load Hooks
 
-Vanilla `on_game_start` fires before the country selection screen, so player-scoped effects (`is_ai = no`) don't work there because no country has been selected yet.
+Vanilla `on_game_start` fires once in no scope before the country selection screen. CMF provides post-lobby hooks that follow the same pattern (fire once, no scope). Each also has a `_player_country` variant that fires in country scope for each human player, which is more efficient than each mod individually iterating `every_country`.
 
 ### on_game_start_after_lobby
 
 Fires once on a **new game** when the in-game UI is created, after the player has selected their country. Use this for one-time setup that needs the map and countries loaded (changing cultures, religions, nations, etc.).
 
+**No scope** — use the `_player_country` variant for country-scoped effects.
+
 ```
 # in_game/common/on_action/your_on_actions.txt
+
+# No scope — for global effects
 on_game_start_after_lobby = {
 	on_actions = {
 		your_mod_on_new_game
 	}
 }
 
-your_mod_on_new_game = {
-	effect = {
-		# Runs once on new game, after country selection
+# Country scope — for player country effects
+on_game_start_after_lobby_player_country = {
+	on_actions = {
+		your_mod_on_new_game_country
 	}
 }
 ```
@@ -27,17 +32,22 @@ your_mod_on_new_game = {
 
 Fires every time a **save game is loaded**, including from the country selection screen. Does not fire on new games.
 
+**No scope** — use the `_player_country` variant for country-scoped effects.
+
 ```
 # in_game/common/on_action/your_on_actions.txt
+
+# No scope — for global effects
 on_game_load = {
 	on_actions = {
 		your_mod_on_save_loaded
 	}
 }
 
-your_mod_on_save_loaded = {
-	effect = {
-		# Runs on every save load
+# Country scope — for player country effects
+on_game_load_player_country = {
+	on_actions = {
+		your_mod_on_save_loaded_country
 	}
 }
 ```
@@ -46,17 +56,22 @@ your_mod_on_save_loaded = {
 
 Fires every time a **save game is loaded**, only after the player has passed the country selection screen. Does not fire on new games or when loading a save to the country selection screen.
 
+**No scope** — use the `_player_country` variant for country-scoped effects.
+
 ```
 # in_game/common/on_action/your_on_actions.txt
+
+# No scope — for global effects
 on_game_load_after_lobby = {
 	on_actions = {
 		your_mod_on_save_loaded_after_lobby
 	}
 }
 
-your_mod_on_save_loaded_after_lobby = {
-	effect = {
-		# Runs on every save load, only after passing country selection
+# Country scope — for player country effects
+on_game_load_after_lobby_player_country = {
+	on_actions = {
+		your_mod_on_save_loaded_after_lobby_country
 	}
 }
 ```

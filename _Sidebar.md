@@ -20,6 +20,8 @@
   - [API](Action-Bar#api)
   - [Handling Clicks](Action-Bar#handling-button-clicks)
 - [Player Country Hooks](Player-Country-Hooks)
+  - [Post-Lobby Hooks](Player-Country-Hooks#post-lobby-hooks)
+  - [Recurring Hooks](Player-Country-Hooks#recurring-hooks)
 - [is_host Trigger](is_host-Trigger)
 - [cmf_suppress Effect](Warning-Suppression)
 - [Community Mod Toolkit](Community-Mod-Toolkit)

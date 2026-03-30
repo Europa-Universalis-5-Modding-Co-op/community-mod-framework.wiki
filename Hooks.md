@@ -1,4 +1,4 @@
-CMF provides shared on_actions that fire for each human player's country. Hook into them the same way as `cmf_on_mod_registration`.
+CMF provides shared on_action hooks. Hook into them the same way as `cmf_on_mod_registration`.
 
 ## Post-Lobby Hooks
 

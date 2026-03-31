@@ -16,8 +16,10 @@ The fastest way to get started with CMM settings is the [CMM Visual Editor](CMM-
 | [CMM Visual Editor](CMM-Visual-Editor) | Browser-based tool for creating CMM settings without writing code |
 | [Custom Alerts](Custom-Alerts) | Dynamic, dismissable alerts in the in-game alert bar |
 | [Action Bar](Action-Bar) | Custom action bar with configurable buttons |
-| [Player Country Hooks](Player-Country-Hooks) | Yearly and monthly on_actions for each human player's country |
+| [On-Action Hooks](On-Action-Hooks) | Post-lobby game start/load hooks and recurring yearly/monthly pulses |
+| [Dependency Check Popup](Dependency-Check-Popup) | Main menu popup that auto-enables CMF when missing |
 | [is_host Trigger](is_host-Trigger) | Trigger to check if the current country is controlled by the host |
+| [Warning Suppression](Warning-Suppression) | Suppress engine warnings for variables and flags |
 | [Community Mod Toolkit](Community-Mod-Toolkit) | Development tools for EU5 mod authors |
 
 ## Links

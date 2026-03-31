@@ -88,6 +88,49 @@ After registering the list, register one or more fields. Each field becomes a co
 
 Same parameters as numeric. Renders as a draggable slider track instead of +/- buttons. Click anywhere on the track to set the value; use the +/- buttons on the sides for fine tuning (Ctrl = 5x, Shift = min/max). Shift+click the track to apply the current row's value to all rows.
 
+## Disabling Fields for Specific Items
+
+By default, every item in a list has all registered field columns. You can disable specific fields for specific items so that certain rows have empty cells where that field would normally appear. The column header and alignment are preserved — only the control is hidden.
+
+Call `cmm_disable_list_field_for_item` after registering the field:
+
+```
+	cmm_register_list_bool_field = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = enabled
+		default_value = 1
+	}
+
+	cmm_register_list_numeric_field = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = weight
+		default_value = 5
+		min_value = 0
+		max_value = 10
+		step_value = 1
+	}
+
+	# Item 2 has no toggle, item 3 has no numeric stepper
+	cmm_disable_list_field_for_item = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = enabled
+		item = 2
+	}
+	cmm_disable_list_field_for_item = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = weight
+		item = 3
+	}
+```
+
+Disabled fields are skipped by shift+click "apply to all" — the value is only applied to items that have the field enabled.
+
+To re-enable a previously disabled field, use `cmm_enable_list_field_for_item` with the same parameters.
+
 ## List Scripted GUI
 
 Settings lists require a Scripted GUI callback (unlike other setting types which use auto-apply):

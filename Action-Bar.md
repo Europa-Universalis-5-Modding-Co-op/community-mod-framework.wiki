@@ -1,4 +1,4 @@
-The Action Bar allows mods to add custom buttons to the game. Buttons are configurable, can show/hide and enable/disable based on conditions, and execute custom effects when clicked. Players can toggle which buttons are displayed through a settings menu.
+The Action Bar is a shared UI bar where mods can place interactive buttons. Players can reposition the bar (top, bottom-left, or bottom-right) and toggle individual buttons on or off through a built-in settings panel, accessed via the gear button. The top position renders buttons as tabs, while the bottom positions render them as small icon buttons. The default position is bottom-right. When no mods register buttons, the action bar is invisible.
 
 ![Action Bar](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/CMF_Action_Bar.png)
 
@@ -68,6 +68,18 @@ my_mod_on_callback = {
 ```
 
 This is the same callback used by [CMM setting changes](Reading-Setting-Values#reacting-to-changes) and [alert clicks](Custom-Alerts#handling-alert-clicks).
+
+## Hiding the Action Bar
+
+The entire action bar can be hidden by setting the `cmf_hide_action_bar` GUI variable. This is useful for mods that need to temporarily suppress the bar (e.g. during a custom UI overlay):
+
+```
+# In a .gui file — hide the action bar
+on_action = "[GetVariableSystem.Set('cmf_hide_action_bar', 'yes')]"
+
+# Show it again
+on_action = "[GetVariableSystem.Clear('cmf_hide_action_bar')]"
+```
 
 ## Supported Colors
 

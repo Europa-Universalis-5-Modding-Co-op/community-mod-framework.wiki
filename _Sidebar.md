@@ -11,14 +11,14 @@
 <summary><b>Features</b></summary>
 
 - [Community Mod Menu](Community-Mod-Menu)
-- [Custom Alerts](Custom-Alerts)
-  - [Setup](Custom-Alerts#setup)
-  - [API](Custom-Alerts#api)
-  - [Handling Clicks](Custom-Alerts#handling-alert-clicks)
 - [Action Bar](Action-Bar)
   - [Setup](Action-Bar#setup)
   - [API](Action-Bar#api)
   - [Handling Clicks](Action-Bar#handling-button-clicks)
+- [Custom Alerts](Custom-Alerts)
+  - [Setup](Custom-Alerts#setup)
+  - [API](Custom-Alerts#api)
+  - [Handling Clicks](Custom-Alerts#handling-alert-clicks)
 - [On-Action Hooks](On-Action-Hooks)
   - [on_game_start_after_lobby](On-Action-Hooks#on_game_start_after_lobby)
   - [on_game_load](On-Action-Hooks#on_game_load)

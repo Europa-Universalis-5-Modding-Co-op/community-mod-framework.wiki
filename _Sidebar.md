@@ -23,7 +23,7 @@
   - [on_game_start_after_lobby](On-Action-Hooks#on_game_start_after_lobby)
   - [on_game_load](On-Action-Hooks#on_game_load)
   - [on_game_load_after_lobby](On-Action-Hooks#on_game_load_after_lobby)
-  - [_player_country variants](On-Action-Hooks#on_game_start_after_lobby)
+  - [_human_country variants](On-Action-Hooks#on_game_start_after_lobby)
   - [cmf_yearly_human_country_pulse](On-Action-Hooks#yearly)
   - [cmf_monthly_human_country_pulse](On-Action-Hooks#monthly)
 - [Dependency Check Popup](Dependency-Check-Popup)

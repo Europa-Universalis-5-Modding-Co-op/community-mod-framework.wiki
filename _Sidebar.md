@@ -27,9 +27,10 @@
   - [cmf_yearly_human_country_pulse](On-Action-Hooks#yearly)
   - [cmf_monthly_human_country_pulse](On-Action-Hooks#monthly)
 - [Dependency Check Popup](Dependency-Check-Popup)
-- [is_host Trigger](is_host-Trigger)
-- [cmf_suppress Effect](Warning-Suppression)
-- [Variable Map Helpers](Variable-Map-Helpers)
+- [Utility Effects & Triggers](Utility-Effects-and-Triggers)
+  - [cmf_suppress](Warning-Suppression)
+  - [Variable Map Helpers](Variable-Map-Helpers)
+  - [is_host](is_host-Trigger)
 - [Community Mod Toolkit](Community-Mod-Toolkit)
 
 </details>

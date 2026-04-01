@@ -26,12 +26,12 @@
   - [_human_country variants](On-Action-Hooks#on_game_start_after_lobby)
   - [cmf_yearly_human_country_pulse](On-Action-Hooks#yearly)
   - [cmf_monthly_human_country_pulse](On-Action-Hooks#monthly)
-- [Dependency Check Popup](Dependency-Check-Popup)
 - [Utility Effects & Triggers](Utility-Effects-and-Triggers)
   - [cmf_suppress](Warning-Suppression)
   - [cmf_change_variable_map](cmf_change_variable_map-Effect)
   - [is_host](is_host-Trigger)
 - [Community Mod Toolkit](Community-Mod-Toolkit)
+- [Dependency Check Popup](Dependency-Check-Popup)
 
 </details>
 

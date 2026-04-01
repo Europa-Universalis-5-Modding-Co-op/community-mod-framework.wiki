@@ -28,8 +28,5 @@ Use `cmf_suppress` when the engine warns about a variable or flag that is legiti
 - **Conditional paths** — Variables set in one branch and read in another where the engine doesn't see the connection.
 - **Temporary variables** — Local variables cleaned up with `remove_variable` that the engine reports as unused.
 
-## Notes
-
-- `cmf_suppress` handles both "is set but is never used." and "is used but is never set." warnings.
-- Wrapping calls in `if = { limit = { always = no } }` is slightly more efficient since the engine evaluates the condition once instead of per call, but top-level calls work fine too.
+## Note
 - The engine log states "Use in unused scripted triggers and effects also does not count" — this is false. `cmf_suppress` works correctly even in effects that are never called.

@@ -2,31 +2,22 @@ CMF provides a `cmf_suppress` effect to silence "used but never set" and "set bu
 
 ## Usage
 
-Call `cmf_suppress` inside an `always = no` dead branch. Each call suppresses warnings for both `var:<name>` and `flag:<name>`, and marks the variable as set.
+You can call `cmf_suppress` anywhere, it will have no effect, it takes a single argument `v` for either the flag or variable name.
 
 ```
-if = {
-	limit = { always = no }
-	cmf_suppress = { v = my_variable }
-	cmf_suppress = { v = my_flag_name }
-}
+cmf_suppress = { v = my_variable }
+cmf_suppress = { v = my_flag_name }
 ```
 
 Group multiple calls in a single `if` block so the engine only evaluates `always = no` once:
 
 ```
-# Good — one evaluation
 if = {
 	limit = { always = no }
 	cmf_suppress = { v = foo }
 	cmf_suppress = { v = bar }
 	cmf_suppress = { v = baz }
 }
-
-# Bad — three evaluations
-cmf_suppress = { v = foo }
-cmf_suppress = { v = bar }
-cmf_suppress = { v = baz }
 ```
 
 ## When to Use

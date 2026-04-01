@@ -14,7 +14,7 @@ if = {
 
 See [cmf_suppress Effect](Warning-Suppression) for details.
 
-## Variable Map Helpers
+## cmf_change_variable_map
 
 Helper effects for updating variable map entries. Vanilla `add_to_variable_map` does not overwrite an existing key — these remove the key first, then add the new value.
 
@@ -32,7 +32,7 @@ cmf_change_variable_map = {
 }
 ```
 
-See [Variable Map Helpers](Variable-Map-Helpers) for details.
+See [cmf_change_variable_map Effect](cmf_change_variable_map-Effect) for details.
 
 ## is_host
 

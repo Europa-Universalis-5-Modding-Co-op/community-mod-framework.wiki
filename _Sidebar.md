@@ -29,6 +29,7 @@
 - [Dependency Check Popup](Dependency-Check-Popup)
 - [is_host Trigger](is_host-Trigger)
 - [cmf_suppress Effect](Warning-Suppression)
+- [Variable Map Helpers](Variable-Map-Helpers)
 - [Community Mod Toolkit](Community-Mod-Toolkit)
 
 </details>

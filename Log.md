@@ -1,0 +1,67 @@
+The Log system provides a shared, global in-game log where mods can record actions with an actor country and optional named arguments. The log is accessible through a button in the Mod Menu's Session settings and displays entries with country coats of arms and localized text.
+
+## Use
+
+All effects require **country scope** (the actor performing the action).
+
+### Log an Action
+
+```
+cmf_log = {
+	action = my_mod_action_key
+}
+```
+
+The current country scope is stored as the actor. The `action` argument is a flag whose name is used as a localization key.
+
+### Log with Arguments
+
+Entry text renders as: **[arg1] [action] [arg2]**
+
+```
+cmf_log_with_args = {
+	action = my_mod_transferred_to
+	arg1 = paris
+	arg2 = FRA
+}
+```
+
+All three arguments are flag keys resolved via `Localize()`. With the localization below, this renders as: **Paris transferred to France**.
+
+### Clear the Log
+
+```
+cmf_clear_log = yes
+```
+
+Removes all entries. The "Clear Log" button in the UI is automatically hidden in multiplayer to prevent the host from erasing the log.
+
+## Localization
+
+Action and argument localization keys are defined by the mod:
+
+```yaml
+l_english:
+ my_mod_action_key: "declared independence"
+ my_mod_transferred_to: "transferred to"
+```
+
+For `cmf_log_with_args`, `arg1` and `arg2` are also localization keys. Use game-provided keys for provinces and countries, or define your own:
+
+```yaml
+l_english:
+ paris: "Paris"
+```
+
+## Viewing the Log
+
+The log is accessed through the **Log** button in the Mod Menu under **Mod Menu > General > Session**. Clicking it toggles the right panel between settings and the log view. Clicking any mod row returns to the settings view.
+
+Each entry displays the actor's country coat of arms, country name, and the formatted action text.
+
+## Notes
+
+- Log entries are stored globally (all players see the same log).
+- The log supports up to 200 entries. After that, new entries are silently dropped until the log is cleared.
+- The "Clear Log" button is hidden in multiplayer.
+- Entries persist across saves.

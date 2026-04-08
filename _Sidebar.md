@@ -25,6 +25,7 @@
   - [on_game_load](On-Action-Hooks#on_game_load)
   - [on_game_load_after_lobby](On-Action-Hooks#on_game_load_after_lobby)
   - [_human_country variants](On-Action-Hooks#on_game_start_after_lobby)
+  - [cmf_on_country_transfer](On-Action-Hooks#country-transfer)
   - [cmf_yearly_human_country_pulse](On-Action-Hooks#yearly)
   - [cmf_monthly_human_country_pulse](On-Action-Hooks#monthly)
 - [Utility Effects & Triggers](Utility-Effects-and-Triggers)

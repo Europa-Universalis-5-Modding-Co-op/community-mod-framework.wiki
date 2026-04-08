@@ -17,7 +17,7 @@ The fastest way to get started with CMM settings is the [CMM Visual Editor](CMM-
 | [Action Bar](Action-Bar) | Custom action bar with configurable buttons |
 | [Custom Alerts](Custom-Alerts) | Dynamic, dismissable alerts in the in-game alert bar |
 | [Log](Log) | Global in-game log for recording mod actions with actor and arguments |
-| [On-Action Hooks](On-Action-Hooks) | Post-lobby game start/load hooks and recurring yearly/monthly pulses |
+| [On-Action Hooks](On-Action-Hooks) | Post-lobby game start/load hooks, country transfer, and recurring pulses |
 | [Dependency Check Popup](Dependency-Check-Popup) | Main menu popup that auto-enables CMF when missing |
 | [is_host Trigger](is_host-Trigger) | Trigger to check if the current country is controlled by the host |
 | [Warning Suppression](Warning-Suppression) | Suppress engine warnings for variables and flags |

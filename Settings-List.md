@@ -88,6 +88,20 @@ After registering the list, register one or more fields. Each field becomes a co
 
 Same parameters as numeric. Renders as a draggable slider track instead of +/- buttons. Click anywhere on the track to set the value; use the +/- buttons on the sides for fine tuning (Ctrl = 5x, Shift = min/max). Shift+click the track to apply the current row's value to all rows.
 
+## List Field Display Formatting
+
+Numeric and slider fields can display prefix and/or postfix text around the value. This is done purely through localization keys — no script registration is needed.
+
+Define `_prefix` and/or `_postfix` localization keys for the field:
+
+```yaml
+l_english:
+ cmm_example__example_list__weight_prefix: "#G"
+ cmm_example__example_list__weight_postfix: "%#!"
+```
+
+This would display the value as e.g. `50%` (with green color formatting). See [Localization](Localization#list-field-formatting-prefixpostfix) for the key format.
+
 ## Disabling Fields for Specific Items
 
 By default, every item in a list has all registered field columns. You can disable specific fields for specific items so that certain rows have empty cells where that field would normally appear. The column header and alignment are preserved — only the control is hidden.

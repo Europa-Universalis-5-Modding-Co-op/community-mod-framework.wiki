@@ -40,6 +40,17 @@ cmf_log_with_scope_args = { action = my_mod_transferred_to }
 
 Country names are resolved automatically via `.GetCountry.GetName`. This renders as e.g. **Spain transferred to France** using the actual in-game country names.
 
+### Log with a Single Scope Argument
+
+When you only have one country scope argument, save it as `cmf_log_arg2` (the second position in the rendered text) and call the single-arg variant:
+
+```
+scope:target_country = { save_scope_as = cmf_log_arg2 }
+cmf_log_with_scope_arg = { action = my_mod_allied_with }
+```
+
+This renders as: **allied with France** (no arg1, just action + arg2).
+
 ### Clear the Log
 
 ```

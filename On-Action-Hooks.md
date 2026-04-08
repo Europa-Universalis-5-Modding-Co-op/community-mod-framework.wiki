@@ -76,6 +76,30 @@ on_game_load_after_lobby_human_country = {
 }
 ```
 
+## Country Transfer
+
+`cmf_on_country_transfer` fires when the player switches countries (tag switches, inheritance, etc.). CMF automatically copies all CMM setting values from the old country and re-runs registration on the new country before firing this hook.
+
+`scope:old_country` and `scope:new_country` are available. Scope is the new country.
+
+Use this to copy mod-specific non-CMM data or rebuild derived state after a country switch:
+
+```
+# in_game/common/on_action/your_on_actions.txt
+cmf_on_country_transfer = {
+	on_actions = {
+		your_mod_on_country_transfer
+	}
+}
+
+your_mod_on_country_transfer = {
+	effect = {
+		# scope:old_country = the country the player switched from
+		# scope:new_country = the country the player switched to (also ROOT)
+	}
+}
+```
+
 ## Recurring Hooks
 
 These are slightly more efficient than each mod individually checking `is_ai = no`.

@@ -104,6 +104,20 @@ l_english:
  cmm_example__example_list__mode_option_3_name: "High"
 ```
 
+## List Field Formatting (Prefix/Postfix)
+
+Numeric and slider list fields can display prefix and postfix text around the value. Define optional `_prefix` and `_postfix` localization keys for the field:
+
+```yaml
+l_english:
+ cmm_example__example_list__weight_prefix: "#G"
+ cmm_example__example_list__weight_postfix: "%#!"
+```
+
+Key format: `[Mod_ID]__[Setting_ID]__[Field_ID]_prefix` and `[Mod_ID]__[Setting_ID]__[Field_ID]_postfix`
+
+Both keys are optional. If neither is defined, the raw numeric value is displayed.
+
 ## Descriptions
 
 Nearly everything in CMM supports an optional description, which appears in the tooltip for each element.

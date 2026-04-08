@@ -131,6 +131,31 @@ Disabled fields are skipped by shift+click "apply to all" — the value is only 
 
 To re-enable a previously disabled field, use `cmm_enable_list_field_for_item` with the same parameters.
 
+## Hiding Specific Items
+
+You can hide entire item rows so they don't render in the menu. Hidden items still exist in the datamodel and are still iterated by `cmm_for_each_list_item` — this only affects GUI visibility.
+
+Call `cmm_hide_list_item` after registering the list:
+
+```
+	cmm_register_settings_list = {
+		mod_id = cmm_example
+		setting_id = example_list
+		tab_id = general
+		item_count = 5
+		is_ordered = 1
+	}
+
+	# Hide item 3 from the menu
+	cmm_hide_list_item = {
+		mod_id = cmm_example
+		setting_id = example_list
+		item = 3
+	}
+```
+
+To show a previously hidden item, use `cmm_show_list_item` with the same parameters.
+
 ## List Scripted GUI
 
 Settings lists require a Scripted GUI callback (unlike other setting types which use auto-apply):

@@ -14,7 +14,7 @@ cmf_log = {
 
 The current country scope is stored as the actor. The `action` argument is a flag whose name is used as a localization key.
 
-### Log with Arguments
+### Log with Arguments (Localization Keys)
 
 Entry text renders as: **[arg1] [action] [arg2]**
 
@@ -27,6 +27,18 @@ cmf_log_with_args = {
 ```
 
 All three arguments are flag keys resolved via `Localize()`. With the localization below, this renders as: **Paris transferred to France**.
+
+### Log with Scope Arguments (Country Scopes)
+
+For dynamic country references, save the countries as `cmf_log_arg1` and `cmf_log_arg2` scopes, then call the scope variant:
+
+```
+scope:source_country = { save_scope_as = cmf_log_arg1 }
+scope:target_country = { save_scope_as = cmf_log_arg2 }
+cmf_log_with_scope_args = { action = my_mod_transferred_to }
+```
+
+Country names are resolved automatically via `.GetCountry.GetName`. This renders as e.g. **Spain transferred to France** using the actual in-game country names.
 
 ### Clear the Log
 

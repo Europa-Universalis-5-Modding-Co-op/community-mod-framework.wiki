@@ -90,9 +90,28 @@ Same parameters as numeric. Renders as a draggable slider track instead of +/- b
 
 ## List Field Display Formatting
 
-Numeric, slider, and data fields can display prefix and/or postfix text around the value, including formatting codes like color tags. This is done purely through localization keys — no script registration is needed.
+Numeric, slider, and data fields can display prefix and/or postfix text around the value, including formatting codes like color tags.
 
-Define `_prefix` and/or `_postfix` localization keys for the field:
+After registering the field, call `cmm_set_list_field_format` to enable formatted display:
+
+```
+	cmm_register_list_numeric_field = {
+		mod_id = your_mod
+		setting_id = your_list
+		field_id = weight
+		default_value = 0
+		min_value = -5
+		max_value = 5
+		step_value = 1
+	}
+	cmm_set_list_field_format = {
+		mod_id = your_mod
+		setting_id = your_list
+		field_id = weight
+	}
+```
+
+Then define `_prefix` and/or `_postfix` localization keys for the field:
 
 ```yaml
 l_english:
@@ -101,6 +120,8 @@ l_english:
 ```
 
 This would display the value as e.g. `50%` (with green color formatting). See [Localization](Localization#list-field-formatting-prefixpostfix) for the key format.
+
+For conditional formatting based on the value's sign (e.g., green for positive, red for negative), add `_high` and/or `_low` prefix/postfix variants. See [Localization — Conditional Formatting](Localization#conditional-formatting).
 
 ## Disabling Fields for Specific Items
 

@@ -90,13 +90,13 @@ Same parameters as numeric. Renders as a draggable slider track instead of +/- b
 
 ## List Field Display Formatting
 
-Numeric and slider fields can display prefix and/or postfix text around the value. This is done purely through localization keys — no script registration is needed.
+Numeric, slider, and data fields can display prefix and/or postfix text around the value, including formatting codes like color tags. This is done purely through localization keys — no script registration is needed.
 
 Define `_prefix` and/or `_postfix` localization keys for the field:
 
 ```yaml
 l_english:
- cmm_example__example_list__weight_prefix: "#G"
+ cmm_example__example_list__weight_prefix: "#G "
  cmm_example__example_list__weight_postfix: "%#!"
 ```
 

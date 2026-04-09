@@ -106,11 +106,11 @@ l_english:
 
 ## List Field Formatting (Prefix/Postfix)
 
-Numeric and slider list fields can display prefix and postfix text around the value. Define optional `_prefix` and `_postfix` localization keys for the field:
+Numeric, slider, and data list fields can display prefix and postfix text around the value, including formatting codes like color tags. Define optional `_prefix` and `_postfix` localization keys for the field:
 
 ```yaml
 l_english:
- cmm_example__example_list__weight_prefix: "#G"
+ cmm_example__example_list__weight_prefix: "#G "
  cmm_example__example_list__weight_postfix: "%#!"
 ```
 

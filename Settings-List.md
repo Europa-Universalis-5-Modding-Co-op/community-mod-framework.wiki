@@ -19,7 +19,7 @@ cmm_example_register_mod = {
 ```
 
 - `item_count` -- the number of rows in the list, between 1 and 20.
-- `is_ordered` -- when set to 1, players can reorder rows by clicking the arrow buttons. Click moves one position; shift+click moves to the top or bottom.
+- `is_ordered` -- when set to 1, players can reorder rows by clicking the arrow buttons. Click moves one position; right-click moves to the top or bottom.
 
 ### How Ordering Works
 
@@ -86,7 +86,7 @@ After registering the list, register one or more fields. Each field becomes a co
 	}
 ```
 
-Same parameters as numeric. Renders as a draggable slider track instead of +/- buttons. Click anywhere on the track to set the value; use the +/- buttons on the sides for fine tuning (Ctrl = 5x, Shift = min/max). Shift+click the track to apply the current row's value to all rows.
+Same parameters as numeric. Renders as a draggable slider track instead of +/- buttons. Click anywhere on the track to set the value; use the +/- buttons on the sides for fine tuning (Ctrl = 5x, Shift = min/max). Right-click the track to apply the current row's value to all rows.
 
 ## List Field Display Formatting
 
@@ -141,7 +141,7 @@ Call `cmm_disable_list_field_for_item` after registering the field:
 	}
 ```
 
-Disabled fields are skipped by shift+click "apply to all" — the value is only applied to items that have the field enabled.
+Disabled fields are skipped by right-click "apply to all" — the value is only applied to items that have the field enabled.
 
 To re-enable a previously disabled field, use `cmm_enable_list_field_for_item` with the same parameters.
 

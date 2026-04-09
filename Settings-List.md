@@ -121,7 +121,7 @@ l_english:
 
 This would display the value as e.g. `50%` (with green color formatting). See [Localization](Localization#list-field-formatting-prefixpostfix) for the key format.
 
-For conditional formatting based on the value's sign (e.g., green for positive, red for negative), add `_high` and/or `_low` prefix/postfix variants. See [Localization — Conditional Formatting](Localization#conditional-formatting).
+For conditional formatting based on the value's sign (e.g., green for positive, red for negative), use `cmm_set_list_field_conditional_format` instead of `cmm_set_list_field_format`, and add `_high` and/or `_low` prefix/postfix variants. See [Localization — Conditional Formatting](Localization#conditional-formatting).
 
 ## Disabling Fields for Specific Items
 

@@ -73,6 +73,7 @@ Settings lists require several additional localization keys:
 | `[Mod_ID]__[Setting_ID]_item_column_name` | Item column header |
 | `[Mod_ID]__[Setting_ID]_i[index]_name` | Row labels |
 | `[Mod_ID]__[Setting_ID]__[Field_ID]_name` | Field column labels |
+| `[Mod_ID]__[Setting_ID]__[Field_ID]_desc` | Field column header tooltip (optional) |
 | `[Mod_ID]__[Setting_ID]__[Field_ID]_option_[index]_name` | Dropdown field options |
 
 Example:
@@ -117,6 +118,24 @@ l_english:
 Key format: `[Mod_ID]__[Setting_ID]__[Field_ID]_prefix` and `[Mod_ID]__[Setting_ID]__[Field_ID]_postfix`
 
 Both keys are optional. If neither is defined, the raw numeric value is displayed.
+
+### Conditional Formatting
+
+To apply different formatting based on the value's sign, add `_high` and/or `_low` variants. The GUI selects between three tiers:
+
+- `_prefix_high` / `_postfix_high` — used when value > 0
+- `_prefix` / `_postfix` — used when value == 0 (or as fallback)
+- `_prefix_low` / `_postfix_low` — used when value < 0
+
+```yaml
+l_english:
+ cmm_example__example_list__weight_prefix_high: "#G "
+ cmm_example__example_list__weight_postfix_high: "#!"
+ cmm_example__example_list__weight_prefix_low: "#R "
+ cmm_example__example_list__weight_postfix_low: "#!"
+```
+
+All variants are independent — define any combination. If `_high` is missing, positive values fall back to the regular prefix/postfix. Same for `_low` with negative values.
 
 ## Descriptions
 

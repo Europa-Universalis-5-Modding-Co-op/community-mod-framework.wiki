@@ -18,7 +18,7 @@ cmm_example_register_mod = {
 }
 ```
 
-- `item_count` -- the number of rows in the list, between 1 and 20.
+- `item_count` -- the number of rows in the list, between 1 and 50.
 - `is_ordered` -- when set to 1, players can reorder rows by clicking the arrow buttons. Click moves one position; right-click moves to the top or bottom.
 
 ### How Ordering Works
@@ -87,6 +87,31 @@ After registering the list, register one or more fields. Each field becomes a co
 ```
 
 Same parameters as numeric. Renders as a draggable slider track instead of +/- buttons. Click anywhere on the track to set the value; use the +/- buttons on the sides for fine tuning (Ctrl = 5x, Shift = min/max). Right-click the track to apply the current row's value to all rows.
+
+**Data field** (read-only display column):
+
+```
+	cmm_register_list_data_field = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = score
+		default_value = 0
+	}
+```
+
+Data fields are display-only — the player cannot edit the value. Use them to show per-item information alongside the editable fields (e.g. a computed score, a timestamp, a status indicator). Update the displayed value with `cmm_set_list_data_value`:
+
+```
+	cmm_set_list_data_value = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = score
+		item = 1       # 1-based item ordinal
+		value = 42
+	}
+```
+
+Data field values are stored in the same `cmm` variable map as other fields (keyed by `flag:[mod_id]__[setting_id]_i[N]_f[slot]`) and can be read the same way. Data fields also support prefix/postfix display formatting — see [List Field Display Formatting](#list-field-display-formatting) below.
 
 ## List Field Display Formatting
 
@@ -304,7 +329,7 @@ Row labels use the `[Mod_ID]__[Setting_ID]_i[N]_name` localization key pattern.
 ### Key rules for the dynamic API
 
 - Items are auto-numbered starting from 1 in the order they are added.
-- Maximum 20 items (same limit as the static API). Items beyond 20 are silently ignored.
+- Maximum 50 items (same limit as the static API). Items beyond 50 are silently ignored.
 - `cmm_finish_settings_list` must be called before any field registration (`cmm_register_list_bool_field`, etc.). Not needed when using `cmm_register_settings_list_from_list`.
 - The entire block runs on every registration cycle, but is idempotent -- items are only added on the first run.
 - The Scripted GUI callback and localization for the list name, column header (`_item_column_name`), and field headers follow the same patterns as a static list.

@@ -99,7 +99,7 @@ Same parameters as numeric. Renders as a draggable slider track instead of +/- b
 	}
 ```
 
-Data fields are display-only — the player cannot edit the value. Use them to show per-item information alongside the editable fields (e.g. a computed score, a timestamp, a status indicator). Update the displayed value with `cmm_set_list_data_value`:
+Data fields are display-only: the player cannot edit the value. Use them to show per-item information alongside the editable fields (e.g. a computed score, a timestamp, a status indicator). Update the displayed value with `cmm_set_list_data_value`:
 
 ```
 	cmm_set_list_data_value = {
@@ -111,7 +111,7 @@ Data fields are display-only — the player cannot edit the value. Use them to s
 	}
 ```
 
-Data field values are stored in the same `cmm` variable map as other fields (keyed by `flag:[mod_id]__[setting_id]_i[N]_f[slot]`) and can be read the same way. Data fields also support prefix/postfix display formatting — see [List Field Display Formatting](#list-field-display-formatting) below.
+Data field values are stored in the same `cmm` variable map as other fields (keyed by `flag:[mod_id]__[setting_id]_i[N]_f[slot]`) and can be read the same way. Data fields also support prefix/postfix display formatting (see [List Field Display Formatting](#list-field-display-formatting) below).
 
 ## List Field Display Formatting
 

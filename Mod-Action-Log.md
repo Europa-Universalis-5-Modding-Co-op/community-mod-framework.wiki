@@ -35,12 +35,12 @@ This renders as: **Paris transferred to France**.
 For dynamic country references, save the countries as `cmf_log_arg1` and `cmf_log_arg2` scopes, then call the scope variant:
 
 ```
-scope:source_country = { save_scope_as = cmf_log_arg1 }
-scope:target_country = { save_scope_as = cmf_log_arg2 }
+c:SPA = { save_scope_as = cmf_log_arg1 }
+c:FRA = { save_scope_as = cmf_log_arg2 }
 cmf_log_with_scope_args = { action = my_mod_transferred_to }
 ```
 
-Country names are resolved automatically via `.GetCountry.GetName`. This renders as e.g. **Spain transferred to France** using the actual in-game country names.
+Country names are resolved automatically via `.GetCountry.GetName`. Called from the Papal States scope, the row renders as **Papal States | Spain transferred to France**, where Papal States is the actor (its coat of arms and name render to the left of the action text).
 
 ### Log with a Single Scope Argument
 

@@ -34,6 +34,14 @@ Then create a **localization** file for your mod:
 
 - `your-mod/main_menu/localization/english/your_mod_l_english.yml`
 
+## Optional: Member Banner
+
+If you'd like to show that your mod is built on CMF, paste this banner at the bottom of your Steam Workshop description. It links back to the CMF workshop page.
+
+```
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3692202776][img]https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/CMF_Member_Banner.png[/img][/url]
+```
+
 ## Next Steps
 
 - [Community Mod Menu](CMM-Basic-Setup) -- setting up CMM settings (tabs, groups, setting types). Or use the **[CMM Visual Editor](CMM-Visual-Editor)** to generate all CMM files automatically.

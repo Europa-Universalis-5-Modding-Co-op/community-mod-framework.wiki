@@ -1,8 +1,6 @@
-CMF provides GUI data binding function macros that extend the built-in set of functions available in `.gui` files. Macros are defined in `loading_screen/data_binding/cmf_macros.txt` and are expanded at load time wherever they appear in a GUI expression.
+Macros defined in `loading_screen/data_binding/cmf_macros.txt`. Expanded at load time wherever they appear in a GUI data binding expression.
 
 ## Logical Operators
-
-CMF supplements the built-in `And`, `Or`, and `Not` boolean functions with three extended operators.
 
 | Macro | Args | Returns | Description |
 |-------|------|---------|-------------|

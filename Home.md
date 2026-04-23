@@ -21,11 +21,11 @@ The fastest way to get started with CMM settings is the [CMM Visual Editor](CMM-
 | [Dependency Check Popup](Dependency-Check-Popup) | Main menu popup that auto-enables CMF when missing |
 | [is_host Trigger](is_host-Trigger) | Trigger to check if the current country is controlled by the host |
 | [Warning Suppression](Warning-Suppression) | Suppress engine warnings for variables and flags |
-| [GUI Macros](GUI-Macros) | Extended GUI data binding macros (NAND, NOR, XOR logical operators) |
+| [GUI Macros](GUI-Macros) | NAND, NOR, XOR logical operators |
 | [Community Mod Toolkit](Community-Mod-Toolkit) | Development tools for EU5 mod authors |
 
 ## Links
 
-- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3691154596)
+- [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3692202776)
 - [GitHub Repository](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework)
 - [Example Mod (GitHub)](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/tree/main/submods/cmf-example-mod)

@@ -14,7 +14,7 @@ Since CMF is a dependency mod, the [Paradox Language Support](https://github.com
 
 4. Select **Community Mod Framework** from the list. It will be located at:
    ```
-   Steam\steamapps\workshop\content\3450310\3691154596
+   Steam\steamapps\workshop\content\3450310\3692202776
    ```
 
 ![Selecting Community Mod Framework](images/ide-setup-select-cmf.png)

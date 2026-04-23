@@ -78,14 +78,9 @@ l_english:
  paris: "Paris"
 ```
 
-## Viewing the Mod Action Log
-
-The log is accessed through the **Mod Action Log** button in the Mod Menu under **Mod Menu > General > Session**. Clicking it toggles the right panel between settings and the log view. Clicking any mod row returns to the settings view.
-
-Each entry displays the actor's country coat of arms, country name, and the formatted action text.
-
 ## Notes
 
 - Log entries are stored globally (all players see the same log).
 - The log currently supports up to 200 entries. After that, new entries are silently dropped until the log is cleared.
 - The "Clear Mod Action Log" button is hidden in multiplayer.
+- Each entry displays the actor's country coat of arms, country name, and the formatted action text.

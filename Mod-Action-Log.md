@@ -40,7 +40,7 @@ c:FRA = { save_scope_as = cmf_log_arg2 }
 cmf_log_with_scope_args = { action = my_mod_transferred_to }
 ```
 
-Country names are resolved automatically via `.GetCountry.GetName`. Called from the Papal States scope, the row renders as **Papal States | Spain transferred to France**, where Papal States is the actor (its coat of arms and name render to the left of the action text).
+Called from the Papal States scope, renders as **Papal States | Spain transferred to France**, where Papal States (i.e. if the host is the Papal States).
 
 ### Log with a Single Scope Argument
 

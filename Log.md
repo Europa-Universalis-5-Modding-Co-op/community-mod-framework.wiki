@@ -1,4 +1,4 @@
-The Log system provides a shared, global in-game log where mods can record actions with an actor country and optional named arguments. The log is accessible through a button in the Mod Menu's Session settings and displays entries with country coats of arms and localized text.
+The Log system provides a shared, global in-game log where mods can record mod actions. The log is accessible through a button in the mod menu. This can be used for various purposes, but notably as a public log in multiplayer for host-tool actions.
 
 ## Use
 
@@ -26,7 +26,7 @@ cmf_log_with_args = {
 }
 ```
 
-All three arguments are flag keys resolved via `Localize()`. With the localization below, this renders as: **Paris transferred to France**.
+This renders as: **Paris transferred to France**.
 
 ### Log with Scope Arguments (Country Scopes)
 
@@ -85,6 +85,5 @@ Each entry displays the actor's country coat of arms, country name, and the form
 ## Notes
 
 - Log entries are stored globally (all players see the same log).
-- The log supports up to 200 entries. After that, new entries are silently dropped until the log is cleared.
+- The log currently supports up to 200 entries. After that, new entries are silently dropped until the log is cleared.
 - The "Clear Log" button is hidden in multiplayer.
-- Entries persist across saves.

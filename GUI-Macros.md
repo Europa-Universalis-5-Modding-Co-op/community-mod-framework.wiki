@@ -4,9 +4,9 @@ Macros defined in `loading_screen/data_binding/cmf_macros.txt`. Expanded at load
 
 | Macro | Args | Returns | Description |
 |-------|------|---------|-------------|
-| `Nand(A, B)` | two booleans | boolean | True when A and B are **not both** true. Equivalent to `Not(And(A, B))`. |
-| `Nor(A, B)` | two booleans | boolean | True when **neither** A nor B is true. Equivalent to `Not(Or(A, B))`. |
-| `Xor(A, B)` | two booleans | boolean | True when **exactly one** of A or B is true. Equivalent to `And(Or(A, B), Nand(A, B))`. |
+| `Nand(A, B)` | bool, bool | boolean | True when A and B are **not both** true. Equivalent to `Not(And(A, B))`. |
+| `Nor(A, B)` | bool, bool | boolean | True when **neither** A nor B is true. Equivalent to `Not(Or(A, B))`. |
+| `Xor(A, B)` | bool, bool | boolean | True when **exactly one** of A or B is true. Equivalent to `And(Or(A, B), Nand(A, B))`. |
 
 ## Usage
 

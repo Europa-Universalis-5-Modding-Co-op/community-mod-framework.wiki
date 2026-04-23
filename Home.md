@@ -1,4 +1,4 @@
-![CMF Banner](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/banner.png)
+![CMF Banner](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/CMF_Banner.png)
 
 The Community Mod Framework is a shared mod framework for Europa Universalis 5. It provides a set of features that mods can use to integrate with the game without conflicting with each other.
 

@@ -18,7 +18,7 @@ Only `types`, `templates` and the constants they rely on are extracted.
 
 ## Example
 
-Without CMF, overriding `ingame_topbar.gui` required copying the entire vanilla file to preserve everything the widget depends on:
+Without CMF, overriding `ingame_topbar.gui` required copying the entire vanilla file:
 
 ```
 @alerts_height = 90
@@ -41,7 +41,7 @@ widget = ingame_topbar {
 }
 ```
 
-With CMF, your override only needs the top-level widget if that is all you modify:
+With CMF, your override only needs the top-level widget if that is all you want to modify:
 
 ```
 widget = ingame_topbar {

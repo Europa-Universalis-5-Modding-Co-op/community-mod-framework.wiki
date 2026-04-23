@@ -53,13 +53,13 @@ cmf_log_with_scope_arg = { action = my_mod_allied_with }
 
 This renders as: **allied with France**.
 
-### Clear the Mod Action Log
+### Clear the Log
 
 ```
 cmf_clear_log = yes
 ```
 
-Removes all entries. The "Clear Mod Action Log" button in the UI is automatically hidden in multiplayer to prevent the host from erasing the log.
+Removes all entries. The "Clear Log" button in the UI is automatically hidden in multiplayer to prevent the host from erasing the log.
 
 ## Localization
 
@@ -79,5 +79,5 @@ l_english:
 ## Notes
 
 - Log entries are stored globally (all players see the same log).
-- The "Clear Mod Action Log" button is hidden in multiplayer.
+- The "Clear Log" button is hidden in multiplayer.
 - Each entry displays the actor's country coat of arms, country name, and the formatted action text.

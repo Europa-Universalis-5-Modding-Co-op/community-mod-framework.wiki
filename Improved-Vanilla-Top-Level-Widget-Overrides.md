@@ -1,6 +1,6 @@
-To override a top-level vanilla widget (like `lateralview` or `ingame_topbar`), you have to replace the entire `.gui` file that defines it. That normally forces you to also copy every type, template, and variable in that file, even the ones you don't want to change, and keep those copies in sync as the game updates.
+To override a top-level vanilla widget (like `lateralview` or `ingame_topbar`), you have to replace the entire `.gui` file that defines it. That normally forces you to also copy every type and template in that file, even the ones you don't want to change, and keep those copies in sync as the game updates.
 
-CMF includes extracted copies of the types and templates from a curated set of vanilla GUI files. Your override only needs the top-level widget itself plus the variables that widget references. This reduces how much you have to maintain and reduces the chance of conflicts with other mods that override the same vanilla file.
+CMF includes extracted copies of those definitions from a curated set of vanilla GUI files. Your override only needs the top-level widget itself. This reduces how much you have to maintain and reduces the chance of conflicts with other mods that modify parts of the same vanilla file.
 
 ## Covered Files
 
@@ -43,25 +43,11 @@ widget = ingame_topbar {
 }
 ```
 
-With CMF, your override only needs the top-level widget plus the variables that widget code actually references:
+With CMF, your override only needs the top-level widget:
 
 ```
-@topbar_height = 40
-@panel_bar_height = 90
-
 widget = ingame_topbar {
-    # your custom top bar, which uses @topbar_height and @panel_bar_height
-}
-```
-
-Vanilla types and templates remain available through `cmf_ingame_topbar_vanilla_types.gui`, so you don't have to copy them. To use a custom variable value in your override, declare the variable with your value instead of vanilla's:
-
-```
-@topbar_height = 50
-@panel_bar_height = 90
-
-widget = ingame_topbar {
-    # uses the custom @topbar_height value
+    # your custom top bar
 }
 ```
 

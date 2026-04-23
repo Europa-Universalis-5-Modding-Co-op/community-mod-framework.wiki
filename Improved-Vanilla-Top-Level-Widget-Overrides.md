@@ -51,7 +51,7 @@ widget = ingame_topbar {
 
 ## Requesting Coverage for Additional Files
 
-If you need CMF to cover a vanilla file that isn't in the list above, open an issue on the [GitHub repository](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/issues) or a pull request adding the filename to `VANILLA_FILES` in `tools/cmf_extract_vanilla_types.py`.
+If you need CMF to cover a vanilla file that isn't in the list above, open an [issue](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/issues) or a pull request adding the filename to `VANILLA_FILES` in `tools/cmf_extract_vanilla_types.py`.
 
 ## Note:
 

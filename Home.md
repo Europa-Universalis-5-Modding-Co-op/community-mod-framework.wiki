@@ -18,7 +18,7 @@ The fastest way to get started with CMM settings is the [CMM Visual Editor](CMM-
 | [Custom Alerts](Custom-Alerts) | Dynamic, dismissable alerts in the in-game alert bar |
 | [Mod Action Log](Mod-Action-Log) | Global in-game log for recording mod actions with actor and arguments |
 | [On-Action Hooks](On-Action-Hooks) | Post-lobby game start/load hooks, country transfer, and recurring pulses |
-| [Overridable Top-Level Widgets](Overridable-Top-Level-Widgets) | Extracted type/template definitions that survive when a mod replaces a top-level vanilla widget file |
+| [Improved Vanilla Top-Level Widget Overrides](Improved-Vanilla-Top-Level-Widget-Overrides) | Extracted vanilla type/template definitions so your override only needs the top-level widget plus the variables it uses |
 | [Dependency Check Popup](Dependency-Check-Popup) | Main menu popup that auto-enables CMF when missing |
 | [is_host Trigger](is_host-Trigger) | Trigger to check if the current country is controlled by the host |
 | [Warning Suppression](Warning-Suppression) | Suppress engine warnings for variables and flags |

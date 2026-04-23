@@ -33,7 +33,7 @@
   - [cmf_change_variable_map](cmf_change_variable_map-Effect)
   - [is_host](is_host-Trigger)
 - [GUI Macros](GUI-Macros)
-- [Overridable Top-Level Widgets](Overridable-Top-Level-Widgets)
+- [Improved Vanilla Top-Level Widget Overrides](Improved-Vanilla-Top-Level-Widget-Overrides)
 - [Community Mod Toolkit](Community-Mod-Toolkit)
 - [Dependency Check Popup](Dependency-Check-Popup)
 

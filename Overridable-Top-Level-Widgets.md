@@ -1,10 +1,10 @@
 Top-level vanilla widgets (like `lateralview` or `ingame_topbar`) can only be replaced by overriding the entire `.gui` file that defines them. That override also wipes out any shared type, template, and variable definitions that happen to live in the same file, breaking any other widget that references them.
 
-CMF ships extracted copies of the type, template, and variable definitions from a curated set of vanilla GUI files. The copies live outside the original file, so they remain loaded when a dependent mod overrides the top-level widget.
+CMF includes extracted copies of the type, template, and variable definitions from a curated set of vanilla GUI files. The copies live outside the original file, so they remain loaded when a dependent mod overrides the top-level widget.
 
 ## Covered Files
 
-Extracted definitions are shipped for these vanilla files:
+Extracted definitions are included for these vanilla files:
 
 | Vanilla file | Extracted copy |
 |--------------|----------------|
@@ -22,7 +22,7 @@ Only `types`, `template`, and top-level `@variable` definitions are extracted. T
 
 There is nothing to register or call. If your mod depends on CMF and overrides one of the listed vanilla files, any types, templates, and variables from the original file remain available through the extracted copy.
 
-For example, a mod that fully replaces `ingame_topbar.gui` still has access to `@topbar_height`, `@panel_bar_height`, `@left_panel_width`, and similar definitions, because CMF ships them in `cmf_ingame_topbar_vanilla_types.gui`.
+For example, a mod that fully replaces `ingame_topbar.gui` still has access to `@topbar_height`, `@panel_bar_height`, `@left_panel_width`, and similar definitions, because CMF includes them in `cmf_ingame_topbar_vanilla_types.gui`.
 
 ## Overriding an Extracted Type or Template
 

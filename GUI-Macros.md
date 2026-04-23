@@ -18,8 +18,8 @@ visible = "[Xor(Foo, Bar)]"
 
 ### Example
 
-Show a widget only when exactly one of two flags is set:
+Show a widget only when exactly one of two country-scoped variables is set:
 
 ```
-visible = "[Xor(Player.MakeScope.HasFlag('flag_a'), Player.MakeScope.HasFlag('flag_b'))]"
+visible = "[Xor(Player.MakeScope.GetVariable('var_a').IsSet, Player.MakeScope.GetVariable('var_b').IsSet)]"
 ```

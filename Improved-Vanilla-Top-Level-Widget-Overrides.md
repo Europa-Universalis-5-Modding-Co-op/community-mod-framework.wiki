@@ -55,6 +55,6 @@ widget = ingame_topbar {
 
 If you need CMF to cover a vanilla file that isn't in the list above, open an issue on the [GitHub repository](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/issues) or a pull request adding the filename to `VANILLA_FILES` in `tools/cmf_extract_vanilla_types.py`.
 
----
+## Note:
 
-<sub>GUI variables (`@name = value`) are file-scoped, so your override still needs to declare any variables its widget code references.</sub>
+- GUI constants (`@name = value`) are file-scoped, so your override still needs to declare any variables it references.

@@ -1,6 +1,6 @@
 ![CMF Log](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/workshop/7-CMF_Log.jpg)
 
-The Mod Action Log provides a shared, global in-game log where mods can record mod actions. The log is accessible through a button in the mod menu. This can be used for various purposes, but notably as a public log in multiplayer for host-tool actions.
+A shared, global in-game log where mods can record mod actions. The log is accessible through a button in the mod menu. This can be used for various purposes, but notably as a public log in multiplayer for host-tool actions.
 
 ## Use
 

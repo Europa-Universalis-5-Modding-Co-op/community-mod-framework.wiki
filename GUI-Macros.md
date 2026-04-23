@@ -1,5 +1,3 @@
-Macros defined in `loading_screen/data_binding/cmf_macros.txt`. Expanded at load time wherever they appear in a GUI data binding expression.
-
 ## Logical Operators
 
 | Macro | Args | Returns | Description |

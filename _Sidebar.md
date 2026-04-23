@@ -32,6 +32,7 @@
   - [cmf_suppress](Warning-Suppression)
   - [cmf_change_variable_map](cmf_change_variable_map-Effect)
   - [is_host](is_host-Trigger)
+- [GUI Macros](GUI-Macros)
 - [Community Mod Toolkit](Community-Mod-Toolkit)
 - [Dependency Check Popup](Dependency-Check-Popup)
 

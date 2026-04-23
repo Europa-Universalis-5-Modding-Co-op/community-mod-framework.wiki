@@ -21,6 +21,7 @@ The fastest way to get started with CMM settings is the [CMM Visual Editor](CMM-
 | [Dependency Check Popup](Dependency-Check-Popup) | Main menu popup that auto-enables CMF when missing |
 | [is_host Trigger](is_host-Trigger) | Trigger to check if the current country is controlled by the host |
 | [Warning Suppression](Warning-Suppression) | Suppress engine warnings for variables and flags |
+| [GUI Macros](GUI-Macros) | Extended GUI data binding macros (NAND, NOR, XOR logical operators) |
 | [Community Mod Toolkit](Community-Mod-Toolkit) | Development tools for EU5 mod authors |
 
 ## Links

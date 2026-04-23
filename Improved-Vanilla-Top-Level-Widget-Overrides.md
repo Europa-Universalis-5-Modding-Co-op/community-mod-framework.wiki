@@ -4,8 +4,6 @@ CMF includes extracted copies of those definitions from a curated set of vanilla
 
 ## Covered Files
 
-Extracted definitions are included for these vanilla files:
-
 | Vanilla file | Extracted copy |
 |--------------|----------------|
 | `foreign_country_lateralview.gui` | `in_game/gui/vanilla/cmf_foreign_country_lateralview_vanilla_types.gui` |
@@ -16,11 +14,11 @@ Extracted definitions are included for these vanilla files:
 | `single_unit_window.gui` | `in_game/gui/vanilla/cmf_single_unit_window_vanilla_types.gui` |
 | `technology_lateralview.gui` | `in_game/gui/vanilla/cmf_technology_lateralview_vanilla_types.gui` |
 
-Only `types` and `template` definitions are extracted.
+Only `types`, `templates` and the constants they rely on are extracted.
 
 ## Example
 
-Without CMF, overriding `ingame_topbar.gui` required copying the entire vanilla file to preserve everything the widget depends on:
+Without CMF, overriding `ingame_topbar.gui` required copying the entire vanilla file:
 
 ```
 @alerts_height = 90
@@ -43,7 +41,7 @@ widget = ingame_topbar {
 }
 ```
 
-With CMF, your override only needs the top-level widget if that is all you modify:
+With CMF, your override only needs the top-level widget if that is all you want to modify:
 
 ```
 widget = ingame_topbar {
@@ -53,7 +51,7 @@ widget = ingame_topbar {
 
 ## Requesting Coverage for Additional Files
 
-If you need CMF to cover a vanilla file that isn't in the list above, open an issue on the [GitHub repository](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/issues) or a pull request adding the filename to `VANILLA_FILES` in `tools/cmf_extract_vanilla_types.py`.
+If you need CMF to cover a vanilla file that isn't in the list above, open an [issue](https://github.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/issues) or a pull request adding the filename to `VANILLA_FILES` in `tools/cmf_extract_vanilla_types.py`.
 
 ## Note:
 

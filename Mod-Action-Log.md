@@ -1,6 +1,6 @@
 ![CMF Log](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/workshop/7-CMF_Log.jpg)
 
-The Log system provides a shared, global in-game log where mods can record mod actions. The log is accessible through a button in the mod menu. This can be used for various purposes, but notably as a public log in multiplayer for host-tool actions.
+The Mod Action Log provides a shared, global in-game log where mods can record mod actions. The log is accessible through a button in the mod menu. This can be used for various purposes, but notably as a public log in multiplayer for host-tool actions.
 
 ## Use
 
@@ -53,13 +53,13 @@ cmf_log_with_scope_arg = { action = my_mod_allied_with }
 
 This renders as: **allied with France** (no arg1, just action + arg2).
 
-### Clear the Log
+### Clear the Mod Action Log
 
 ```
 cmf_clear_log = yes
 ```
 
-Removes all entries. The "Clear Log" button in the UI is automatically hidden in multiplayer to prevent the host from erasing the log.
+Removes all entries. The "Clear Mod Action Log" button in the UI is automatically hidden in multiplayer to prevent the host from erasing the log.
 
 ## Localization
 
@@ -78,9 +78,9 @@ l_english:
  paris: "Paris"
 ```
 
-## Viewing the Log
+## Viewing the Mod Action Log
 
-The log is accessed through the **Log** button in the Mod Menu under **Mod Menu > General > Session**. Clicking it toggles the right panel between settings and the log view. Clicking any mod row returns to the settings view.
+The log is accessed through the **Mod Action Log** button in the Mod Menu under **Mod Menu > General > Session**. Clicking it toggles the right panel between settings and the log view. Clicking any mod row returns to the settings view.
 
 Each entry displays the actor's country coat of arms, country name, and the formatted action text.
 
@@ -88,4 +88,4 @@ Each entry displays the actor's country coat of arms, country name, and the form
 
 - Log entries are stored globally (all players see the same log).
 - The log currently supports up to 200 entries. After that, new entries are silently dropped until the log is cleared.
-- The "Clear Log" button is hidden in multiplayer.
+- The "Clear Mod Action Log" button is hidden in multiplayer.

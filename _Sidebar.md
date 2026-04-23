@@ -19,7 +19,7 @@
   - [Setup](Custom-Alerts#setup)
   - [API](Custom-Alerts#api)
   - [Handling Clicks](Custom-Alerts#handling-alert-clicks)
-- [Log](Log)
+- [Mod Action Log](Mod-Action-Log)
 - [On-Action Hooks](On-Action-Hooks)
   - [on_game_start_after_lobby](On-Action-Hooks#on_game_start_after_lobby)
   - [on_game_load](On-Action-Hooks#on_game_load)

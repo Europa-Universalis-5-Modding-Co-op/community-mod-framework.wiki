@@ -51,7 +51,7 @@ scope:target_country = { save_scope_as = cmf_log_arg2 }
 cmf_log_with_scope_arg = { action = my_mod_allied_with }
 ```
 
-This renders as: **allied with France** (no arg1, just action + arg2).
+This renders as: **allied with France**.
 
 ### Clear the Mod Action Log
 

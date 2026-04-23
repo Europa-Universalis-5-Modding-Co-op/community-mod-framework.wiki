@@ -43,7 +43,7 @@ widget = ingame_topbar {
 }
 ```
 
-With CMF, your override only needs the top-level widget:
+With CMF, your override only needs the top-level widget if that is all you modify:
 
 ```
 widget = ingame_topbar {

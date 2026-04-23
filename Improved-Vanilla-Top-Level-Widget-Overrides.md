@@ -4,8 +4,6 @@ CMF includes extracted copies of those definitions from a curated set of vanilla
 
 ## Covered Files
 
-Extracted definitions are included for these vanilla files:
-
 | Vanilla file | Extracted copy |
 |--------------|----------------|
 | `foreign_country_lateralview.gui` | `in_game/gui/vanilla/cmf_foreign_country_lateralview_vanilla_types.gui` |

@@ -16,7 +16,7 @@ Extracted definitions are included for these vanilla files:
 | `single_unit_window.gui` | `in_game/gui/vanilla/cmf_single_unit_window_vanilla_types.gui` |
 | `technology_lateralview.gui` | `in_game/gui/vanilla/cmf_technology_lateralview_vanilla_types.gui` |
 
-Only `types` and `template` definitions are extracted.
+Only `types`, `templates` and the constants they rely on are extracted.
 
 ## Example
 

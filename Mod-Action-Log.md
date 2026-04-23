@@ -63,24 +63,21 @@ Removes all entries. The "Clear Mod Action Log" button in the UI is automaticall
 
 ## Localization
 
-Action and argument localization keys are defined by the mod:
-
 ```yaml
 l_english:
  my_mod_action_key: "declared independence"
  my_mod_transferred_to: "transferred to"
 ```
 
-For `cmf_log_with_args`, `arg1` and `arg2` are also localization keys. Use game-provided keys for provinces and countries, or define your own:
+For `cmf_log_with_args`, `arg1` and `arg2` are also localization keys, if these are scopes such as countries or locations they will already get rendered, for a custom argument you need to define the name:
 
 ```yaml
 l_english:
- paris: "Paris"
+ my_arg1: "Arg 1"
 ```
 
 ## Notes
 
 - Log entries are stored globally (all players see the same log).
-- The log currently supports up to 200 entries. After that, new entries are silently dropped until the log is cleared.
 - The "Clear Mod Action Log" button is hidden in multiplayer.
 - Each entry displays the actor's country coat of arms, country name, and the formatted action text.

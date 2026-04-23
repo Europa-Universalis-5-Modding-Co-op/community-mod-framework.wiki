@@ -59,7 +59,7 @@ This renders as: **allied with France**.
 cmf_clear_log = yes
 ```
 
-Removes all entries. The "Clear Log" button in the UI is automatically hidden in multiplayer to prevent the host from erasing the log.
+Removes all entries. The "Clear Log" button in the UI is hidden in multiplayer to prevent the host from erasing the log.
 
 ## Localization
 
@@ -69,7 +69,7 @@ l_english:
  my_mod_transferred_to: "transferred to"
 ```
 
-For `cmf_log_with_args`, `arg1` and `arg2` are also localization keys, if these are scopes such as countries or locations they will already get rendered, for a custom argument you need to define the name:
+For `cmf_log_with_args`, `arg1` and `arg2` are also localization keys, if these are scopes such as countries or locations they will already get rendered, for a custom argument you need to define the localization:
 
 ```yaml
 l_english:

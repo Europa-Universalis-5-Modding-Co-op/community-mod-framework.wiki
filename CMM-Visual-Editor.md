@@ -2,6 +2,11 @@ CMM provides a visual editor tool that lets you create and manage settings witho
 
 ![CMM Visual Editor](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Visual_Editor.png)
 
+## Requirements:
+
+[Python](https://www.python.org/downloads/)
+[Git](https://git-scm.com/install/windows)
+
 ## Running
 
 Run the following in a terminal to download and launch the tool:

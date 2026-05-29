@@ -4,8 +4,8 @@ CMM provides a visual editor tool that lets you create and manage settings witho
 
 ## Requirements:
 
-[Python](https://www.python.org/downloads/)
-[Git](https://git-scm.com/install/windows)
+1. [Python](https://www.python.org/downloads/)
+2. [Git](https://git-scm.com/install/windows)
 
 ## Running
 

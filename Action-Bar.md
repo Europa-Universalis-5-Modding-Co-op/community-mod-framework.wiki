@@ -1,4 +1,4 @@
-The Action Bar is a shared UI bar where mods can place interactive buttons. Players can reposition the bar (top, bottom-left, or bottom-right) and toggle individual buttons on or off through a built-in settings panel, accessed via the gear button. The top position renders buttons as tabs, while the bottom positions render them as small icon buttons. The default position is bottom-right. When no mods register buttons, the action bar is invisible.
+The Action Bar is a shared UI bar where mods can place interactive buttons. Players can reposition the bar (top, bottom-left, or bottom-right) and toggle individual buttons on or off from the **Action Bar** tab of the **Community Mod Framework** entry in the mod menu. The mod menu button itself appears in that toggle list as the first row, so it can be hidden the same way. The top position renders buttons as tabs, while the bottom positions render them as small icon buttons. The default position is bottom-right. The action bar hides itself when no buttons remain visible.
 
 ![Action Bar](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/CMF_Action_Bar.png)
 
@@ -88,5 +88,5 @@ Button colors include: `blue`, `gold`, `gold_dark`, `silver`, `bronze`, `green`,
 ## Notes
 
 - Buttons are registered globally in a list called `cmf_action_bar_elements`.
-- Each country has its own visibility list (`cmf_action_bar_active_elements`) so players can toggle individual buttons on/off through the settings menu.
+- Each country has its own visibility list (`cmf_action_bar_active_elements`) so players can toggle individual buttons on/off from the Action Bar tab in the mod menu.
 - Button visibility settings persist across saves.

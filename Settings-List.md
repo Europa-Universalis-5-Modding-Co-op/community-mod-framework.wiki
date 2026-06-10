@@ -148,6 +148,38 @@ This would display the value as e.g. `50%` (with green color formatting). See [L
 
 For conditional formatting based on the value's sign (e.g., green for positive, red for negative), use `cmm_set_list_field_conditional_format` instead of `cmm_set_list_field_format`, and add `_high` and/or `_low` prefix/postfix variants. See [Localization — Conditional Formatting](Localization#conditional-formatting).
 
+## Repointing Field Localization
+
+A field's localization keys can be repointed at runtime, so a column can change its header, description, and value formatting while the menu is open, for example when another setting changes what the column means.
+
+Call `cmm_set_list_field_localization` after registering the field:
+
+```
+	cmm_set_list_field_localization = {
+		mod_id = your_mod
+		setting_id = your_list
+		field_id = weight
+		name = your_mod__your_list__weight_alt_name
+		root = your_mod__your_list__weight_alt
+	}
+```
+
+- `name` is the localization key for the column header, used as-is.
+- `root` is the localization key root for the rest of the field's text: the description and prefix/postfix resolve from `[root]_desc`, `[root]_prefix`, and `[root]_postfix`, including the `_high`/`_low` conditional variants.
+
+Define the alternate key family alongside the field's default keys:
+
+```yaml
+l_english:
+ your_mod__your_list__weight_alt_name: "Wait Years"
+ your_mod__your_list__weight_alt_desc: "Years to wait before acting."
+ your_mod__your_list__weight_alt_postfix: "y"
+```
+
+Registering a field always resets its localization to the field_id defaults (`[Mod_ID]__[Setting_ID]__[Field_ID]_name` and the matching root) and clears its format flag. So when re-registering a field at runtime (for example to change its bounds), re-apply `cmm_set_list_field_format` and `cmm_set_list_field_localization` afterwards.
+
+Changing any dropdown setting refreshes the list display caches, so repointing driven from a dropdown change shows immediately.
+
 ## Disabling Fields for Specific Items
 
 By default, every item in a list has all registered field columns. You can disable specific fields for specific items so that certain rows have empty cells where that field would normally appear. The column header and alignment are preserved — only the control is hidden.

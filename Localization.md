@@ -119,6 +119,8 @@ Key format: `[Mod_ID]__[Setting_ID]__[Field_ID]_prefix` and `[Mod_ID]__[Setting_
 
 Both keys are optional. If neither is defined, the raw numeric value is displayed.
 
+The keys can be repointed to an alternate root at runtime with `cmm_set_list_field_localization`; see [Settings List - Repointing Field Localization](Settings-List#repointing-field-localization).
+
 ### Conditional Formatting
 
 To apply different formatting based on the value's sign, add `_high` and/or `_low` variants. The GUI selects between three tiers:

@@ -1,4 +1,8 @@
-CMF provides helper effects for updating variable map entries. The vanilla `add_to_variable_map` effect does not overwrite an existing key — these helpers remove the key first, then add the new value.
+**Deprecated.**
+
+NOTE: Previously in vanilla `add_to_variable_map` did not overwrite an existing key, you needed to remove the key first, then add the new value. These were helpers that did this for you.
+
+However this is no longer the case so you can now just call `add_to_variable_map` on the same key to overwrite its value, thus it's not recommended to use these deprecated effects.
 
 ## Use
 
@@ -43,4 +47,3 @@ cmf_change_global_variable_map = {
 ## Notes
 
 - These are convenience wrappers around `remove_from_variable_map` + `add_to_variable_map` (and the local/global equivalents).
-- Without the remove step, `add_to_variable_map` silently keeps the old value.

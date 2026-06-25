@@ -53,7 +53,7 @@ l_english:
  cmm_example__example_dropdown_option_2_desc: "The second mode."
 ```
 
-Only options with a `_desc` key will show a tooltip. You don't need to define descriptions for every option.
+Only options with a `_desc` key will show a tooltip.
 
 ## Button Text
 
@@ -125,9 +125,9 @@ The keys can be repointed to an alternate root at runtime with `cmm_set_list_fie
 
 To apply different formatting based on the value's sign, add `_high` and/or `_low` variants. The GUI selects between three tiers:
 
-- `_prefix_high` / `_postfix_high` — used when value > 0
-- `_prefix` / `_postfix` — used when value == 0 (or as fallback)
-- `_prefix_low` / `_postfix_low` — used when value < 0
+- `_prefix_high` / `_postfix_high` - used when value > 0
+- `_prefix` / `_postfix` - used when value == 0 (or as fallback)
+- `_prefix_low` / `_postfix_low` - used when value < 0
 
 ```yaml
 l_english:
@@ -137,7 +137,7 @@ l_english:
  cmm_example__example_list__weight_postfix_low: "#!"
 ```
 
-All variants are independent — define any combination. If `_high` is missing, positive values fall back to the regular prefix/postfix. Same for `_low` with negative values.
+All variants are independent, so you can use any combination. If `_high` is missing, positive values fall back to the regular prefix/postfix. Same for `_low` with negative values.
 
 ## Descriptions
 

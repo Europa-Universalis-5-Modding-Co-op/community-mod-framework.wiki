@@ -19,6 +19,6 @@ cmm_example_register_mod = {
 
 The parameters are the same as [numeric](Numeric) settings. Players can click on the track to jump to a position, double click to drag, or use the `-` / `+` buttons on either side.
 
-That's it — the slider works automatically.
+That's it. The slider works automatically.
 
 To run custom logic when the value changes, see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

@@ -15,7 +15,7 @@ cmm_example__example_toggle_on_changed = {
 }
 ```
 
-No `effect` block is needed — the setting value is handled automatically by CMM's auto-apply system. The Scripted GUI is purely a visibility container.
+The setting value is applied automatically by CMM's auto-apply; the Scripted GUI just decides visibility.
 
 For [settings lists](Settings-List), the `_on_changed` Scripted GUI already exists (it's required for `cmm_apply_list_change`). Add `is_shown` to it:
 
@@ -62,4 +62,4 @@ cmf_action_bar_element_example = {
 }
 ```
 
-No `effect` block is needed — button clicks are handled via `cmf_on_callback`.
+Button clicks are handled via `cmf_on_callback`.

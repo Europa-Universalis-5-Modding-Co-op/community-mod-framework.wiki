@@ -13,4 +13,4 @@ cmm_example_register_mod = {
 }
 ```
 
-Buttons have no stored value. To run an effect when the button is clicked, hook into `cmf_on_callback` — see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).
+Buttons have no stored value. To run an effect when the button is clicked, hook into `cmf_on_callback`. See [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

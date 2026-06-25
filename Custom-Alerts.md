@@ -1,4 +1,4 @@
-The Custom Alerts system allows mods to display dynamic, dismissable notifications in the in-game alert bar. Alerts are color-coded and interactive -- players can click them to trigger an effect, or right-click to dismiss.
+The Custom Alerts system allows mods to display dynamic, dismissable notifications in the in-game alert bar. Alerts are color-coded and interactive: players can click them to trigger an effect, or right-click to dismiss.
 
 ![Custom Alerts](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmf/CMF_Custom_Alerts.png)
 
@@ -71,10 +71,4 @@ l_english:
 | `<root_key>_name` | Tooltip header text |
 | `<root_key>_tooltip` | Tooltip body text |
 
-> **Note:** You may optionally add a self-referential root key (`cmf_alert_example: "cmf_alert_example"`) to suppress warnings from the Paradox Language Tools plugin, but it is not required by EU5, and won't throw any warnings/errors in log without it.
-
-## Notes
-
-- Alerts are stored in a country-scoped variable list (`cmf_active_alerts`).
-- Players can dismiss alerts by right-clicking them.
-- Left-clicking an alert removes it and fires `cmf_on_callback`.
+> **Note:** You may optionally add a self-referential root key (`cmf_alert_example: "cmf_alert_example"`) to suppress warnings from the Paradox Language Tools plugin.

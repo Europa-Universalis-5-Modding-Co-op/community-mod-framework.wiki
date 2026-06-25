@@ -78,6 +78,4 @@ l_english:
 
 ## Notes
 
-- Log entries are stored globally (all players see the same log).
-- The "Clear Log" button is hidden in multiplayer.
 - Each entry displays the actor's country coat of arms, country name, and the formatted action text.

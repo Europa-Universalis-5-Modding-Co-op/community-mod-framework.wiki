@@ -23,13 +23,13 @@ cmm_example_register_mod = {
 
 ### How Ordering Works
 
-Each item has a **stable identity number** (1 through `item_count`) that never changes. Field values are stored against this number — the value for item 1's first field is always keyed as `flag:mod__list_i1_f1` regardless of where it appears on screen.
+Each item has a **stable identity number** (1 through `item_count`) that never changes. Field values are stored against this number: the value for item 1's first field is always keyed as `flag:mod__list_i1_f1` regardless of where it appears on screen.
 
-Reordering only changes a separate **display order list**. When a player moves item 3 to the top, the field values stay in place — only the display list is rearranged.
+Reordering only changes a separate **display order list**.
 
 This matters for iteration. `cmm_for_each_list_item` visits items in **display order**, but `$i$` resolves to the **stable item number**. So if the player reorders to [3, 1, 2], your effect runs with `$i$=3` first, then `$i$=1`, then `$i$=2`. The order of iteration reflects the player's chosen priority.
 
-For example, an auto-builder mod could register buildings as an ordered list. The player drags their preferred build order, and `cmm_for_each_list_item` iterates in that order — the first enabled building encountered is the one to construct.
+For example, an auto-builder mod could register buildings as an ordered list. The player drags their preferred build order, and `cmm_for_each_list_item` iterates in that order, so the first enabled building encountered is the one to construct.
 
 ## Registering List Fields
 
@@ -146,7 +146,7 @@ l_english:
 
 This would display the value as e.g. `50%` (with green color formatting). See [Localization](Localization#list-field-formatting-prefixpostfix) for the key format.
 
-For conditional formatting based on the value's sign (e.g., green for positive, red for negative), use `cmm_set_list_field_conditional_format` instead of `cmm_set_list_field_format`, and add `_high` and/or `_low` prefix/postfix variants. See [Localization — Conditional Formatting](Localization#conditional-formatting).
+For conditional formatting based on the value's sign (e.g., green for positive, red for negative), use `cmm_set_list_field_conditional_format` instead of `cmm_set_list_field_format`, and add `_high` and/or `_low` prefix/postfix variants. See [Localization - Conditional Formatting](Localization#conditional-formatting).
 
 ## Repointing Field Localization
 
@@ -182,7 +182,7 @@ Changing any dropdown setting refreshes the list display caches, so repointing d
 
 ## Disabling Fields for Specific Items
 
-By default, every item in a list has all registered field columns. You can disable specific fields for specific items so that certain rows have empty cells where that field would normally appear. The column header and alignment are preserved — only the control is hidden.
+By default, every item in a list has all registered field columns. You can disable specific fields for specific items so that certain rows have empty cells where that field would normally appear.
 
 Call `cmm_disable_list_field_for_item` after registering the field:
 
@@ -219,13 +219,37 @@ Call `cmm_disable_list_field_for_item` after registering the field:
 	}
 ```
 
-Disabled fields are skipped by right-click "apply to all" — the value is only applied to items that have the field enabled.
+Disabled fields are skipped by right-click "apply to all".
 
 To re-enable a previously disabled field, use `cmm_enable_list_field_for_item` with the same parameters.
 
+## Per-Item Default Values
+
+Every field has one shared `default_value` that applies to all rows. To give one row a different default, call `cmm_set_list_field_default_for_item` with the item ordinal. Call it before you register the field, and the per-item value becomes both the row's starting value and the value **Reset to Defaults** restores for that row:
+
+```
+	# Item 1 starts enabled and resets to enabled; every other row starts and resets to disabled
+	cmm_set_list_field_default_for_item = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = enabled
+		item = 1
+		value = 1
+	}
+
+	cmm_register_list_bool_field = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = enabled
+		default_value = 0
+	}
+```
+
+Works on bool, dropdown, numeric, and slider fields. Call it before registering the field to drive both the starting value and the reset value, as above. Called after the field is registered, it sets only the reset value and the row still starts at `default_value`.
+
 ## Hiding Specific Items
 
-You can hide entire item rows so they don't render in the menu. Hidden items still exist in the datamodel and are still iterated by `cmm_for_each_list_item` — this only affects GUI visibility.
+You can hide entire item rows so they don't render in the menu. Hidden items still exist in the datamodel and are still iterated by `cmm_for_each_list_item`.
 
 Call `cmm_hide_list_item` after registering the list:
 

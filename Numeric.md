@@ -21,6 +21,6 @@ cmm_example_register_mod = {
 - `min_value` / `max_value` -- the allowed range.
 - `step_value` -- how much the value changes per click. Ctrl+click changes by 5x the step, and shift+click jumps to min or max.
 
-That's it — the numeric stepper works automatically.
+That's it. The numeric stepper works automatically.
 
 To run custom logic when the value changes, see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

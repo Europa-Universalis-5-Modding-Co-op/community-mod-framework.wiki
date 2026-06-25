@@ -4,7 +4,7 @@ The Action Bar is a shared UI bar where mods can place interactive buttons. Play
 
 ## Setup
 
-Each button requires **localization keys**. No Scripted GUI is needed.
+Each button requires **localization keys**.
 
 ### Localization
 
@@ -74,7 +74,7 @@ This is the same callback used by [CMM setting changes](Reading-Setting-Values#r
 The entire action bar can be hidden by setting the `cmf_hide_action_bar` GUI variable. This is useful for mods that need to temporarily suppress the bar (e.g. during a custom UI overlay):
 
 ```
-# In a .gui file — hide the action bar
+# In a .gui file - hide the action bar
 on_action = "[GetVariableSystem.Set('cmf_hide_action_bar', 'yes')]"
 
 # Show it again
@@ -87,6 +87,4 @@ Button colors include: `blue`, `gold`, `gold_dark`, `silver`, `bronze`, `green`,
 
 ## Notes
 
-- Buttons are registered globally in a list called `cmf_action_bar_elements`.
-- Each country has its own visibility list (`cmf_action_bar_active_elements`) so players can toggle individual buttons on/off from the Action Bar tab in the mod menu.
 - Button visibility settings persist across saves.

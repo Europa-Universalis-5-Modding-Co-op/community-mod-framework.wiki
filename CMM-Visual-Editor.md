@@ -1,4 +1,4 @@
-CMM provides a visual editor tool that lets you create and manage settings without writing any code by hand. It generates all the required files (effects, scripted GUIs, localization, on_action, and metadata) from a browser-based interface.
+CMM provides a visual editor tool that lets you create and manage settings without scripting by hand. It generates all the required files (effects, scripted GUIs, localization, on_action, and metadata) from a browser-based interface.
 
 ![CMM Visual Editor](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Visual_Editor.png)
 
@@ -41,16 +41,16 @@ The launcher is also available for download on the [releases page](https://githu
 
 The tool writes the following five files into your mod directory, where `<prefix>` is the file prefix you choose (defaults to your mod ID).
 
-- `in_game/common/on_action/<prefix>_cmm_on_action.txt` — hooks your mod into `cmf_on_mod_registration`.
-- `in_game/common/scripted_effects/<prefix>_cmm_effects.txt` — all `cmm_register_*` calls and text setting callbacks.
-- `in_game/common/scripted_guis/<prefix>_cmm_scripted_gui.txt` — `_on_changed` scripted GUI callbacks for each setting.
-- `main_menu/localization/english/<prefix>_cmm_l_english.yml` — all localization keys.
-- `.metadata/metadata.json` — mod metadata with CMM listed as a dependency.
+- `in_game/common/on_action/<prefix>_cmm_on_action.txt` - hooks your mod into `cmf_on_mod_registration`.
+- `in_game/common/scripted_effects/<prefix>_cmm_effects.txt` - all `cmm_register_*` calls and text setting callbacks.
+- `in_game/common/scripted_guis/<prefix>_cmm_scripted_gui.txt` - `_on_changed` scripted GUI callbacks for each setting.
+- `main_menu/localization/english/<prefix>_cmm_l_english.yml` - all localization keys.
+- `.metadata/metadata.json` - mod metadata with CMM listed as a dependency.
 
-These are the only files the tool reads and writes. Any other files in your mod directory are left untouched.
+These are the only files the tool reads and writes.
 
 ## Editing Existing Mods
 
 When you open an existing mod directory, the tool scans for the files listed above and loads their settings into the editor. You can then modify anything and save the changes back.
 
-Custom logic you add to your scripted GUI callbacks or text effect callbacks is preserved when re-saving from the tool.
+Re-saving from the tool keeps any custom logic you added to your scripted GUI callbacks or text effect callbacks.

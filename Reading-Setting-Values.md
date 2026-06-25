@@ -81,7 +81,7 @@ if = {
 
 ## Reacting to Changes
 
-CMF fires the `cmf_on_callback` on_action after any setting is changed through the UI. This is optional — you only need it if you want to run custom logic when a setting changes.
+CMF fires the `cmf_on_callback` on_action after any setting is changed through the UI. Hook into it only if you want to run custom logic when a setting changes.
 
 This is the same unified callback used by [alert clicks](Custom-Alerts#handling-alert-clicks) and [action bar buttons](Action-Bar#handling-button-clicks). Hook into it the same way as `cmf_on_mod_registration`:
 
@@ -147,7 +147,7 @@ your_mod_handle_callback = {
 
 Now `var:your_mod_toggle` mirrors the toggle value (0 or 1).
 
-This also works for list fields — pass the field map key as `setting`:
+This also works for list fields. Pass the field map key as `setting`:
 
 ```
 cmm_sync_setting_alias = {
@@ -196,11 +196,11 @@ if = {
 }
 ```
 
-`cmm_sync_setting_alias` also works for bools — it copies the numeric value (0 or 1) to the alias, which you read with `var:alias`. Use `cmm_sync_bool_alias` when you prefer the `has_variable` pattern.
+`cmm_sync_setting_alias` also works for bools: it copies the numeric value (0 or 1) to the alias, which you read with `var:alias`. Use `cmm_sync_bool_alias` when you prefer the `has_variable` pattern.
 
 ### Inverted Bool Aliases
 
-`cmm_sync_bool_alias_inverted` works identically to `cmm_sync_bool_alias` but with reversed logic — it **removes** the alias when the toggle is on and **sets** it when off.
+`cmm_sync_bool_alias_inverted` works identically to `cmm_sync_bool_alias` but with reversed logic: it **removes** the alias when the toggle is on and **sets** it when off.
 
 ### Dropdown Option Aliases
 
@@ -279,7 +279,7 @@ The setting keeps its current value when the player presses Reset to Defaults. T
 
 - Works with all setting types (toggle, dropdown, numeric, slider, text, settings list).
 - Works with both local and global settings.
-- The setting can still be changed manually through the UI — only the reset button is affected.
+- The setting can still be changed manually through the UI.
 
 ## Iterating List Items
 

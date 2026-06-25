@@ -24,7 +24,7 @@ if = {
 }
 ```
 
-This already covers the `is_host` check, so there's no need to combine the two.
+This already covers the `is_host` check.
 
 ## cmm_set_requires_unrestricted_tools_enabled
 

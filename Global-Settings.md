@@ -1,4 +1,4 @@
-Global settings are stored in global variable maps instead of country variable maps, making them shared across all players. In multiplayer, only the host can edit global settings. The **[CMM Visual Editor](CMM-Visual-Editor)** supports creating global settings — just toggle the "Global" option when adding a setting.
+Global settings are shared across all players rather than being country-specific. In multiplayer, only the host can edit global settings. Using the **[CMM Visual Editor](CMM-Visual-Editor)**, toggle the "Global" option to make a setting global.
 
 Every setting type (except text) has a global variant:
 
@@ -9,7 +9,7 @@ Every setting type (except text) has a global variant:
 - `cmm_register_global_dropdown_setting`
 - `cmm_register_global_settings_list`
 
-The parameters are identical to their non-global counterparts. The only difference is that values are stored in global variable maps. See [Reading Setting Values](Reading-Setting-Values#global-settings) for how to access them.
+The parameters are identical to their non-global counterparts. See [Reading Setting Values](Reading-Setting-Values#global-settings) for how to access them.
 
 For example, registering a global toggle:
 
@@ -25,11 +25,11 @@ cmm_example_register_mod = {
 }
 ```
 
-No callback is needed — global settings use auto-apply just like their non-global counterparts. To react to changes, use `cmf_on_callback` — see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).
+Global settings use auto-apply like their non-global counterparts. To react to changes, use `cmf_on_callback`. See [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).
 
 ## Global Settings Lists
 
-Global settings lists work the same as regular lists but store field values in the global `cmm` variable map. The list itself still requires an `_on_changed` Scripted GUI callback:
+Global settings lists work the same as regular lists, but their field values are shared across all players. The list itself still requires an `_on_changed` Scripted GUI callback:
 
 ```
 cmm_example_register_mod = {
@@ -52,7 +52,7 @@ cmm_example_register_mod = {
 
 The dynamic list API also has global variants:
 
-- `cmm_begin_global_settings_list` / `cmm_finish_global_settings_list`
+- `cmm_begin_global_settings_list` / `cmm_add_global_settings_list_item` / `cmm_finish_global_settings_list`
 - `cmm_register_global_settings_list_from_list`
 
 These work the same as their non-global counterparts documented on the [Settings List](Settings-List) page.

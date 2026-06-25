@@ -14,6 +14,6 @@ cmm_example_register_mod = {
 }
 ```
 
-That's it — the toggle works automatically. When the player clicks it, the value is toggled between 0 and 1.
+That's it. The toggle works automatically. When the player clicks it, the value is toggled between 0 and 1.
 
 To run custom logic when the toggle changes, see [Reacting to Changes](Reading-Setting-Values#reacting-to-changes).

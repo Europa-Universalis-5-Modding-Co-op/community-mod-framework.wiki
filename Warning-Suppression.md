@@ -24,9 +24,9 @@ if = {
 
 Use `cmf_suppress` when the engine warns about a variable or flag that is legitimately used at runtime but can't be statically verified. Common cases:
 
-- **Parameterized variables** — Names built from `$parameters$` that the engine can't trace across effect calls.
-- **Conditional paths** — Variables set in one branch and read in another where the engine doesn't see the connection.
-- **Temporary variables** — Local variables cleaned up with `remove_variable` that the engine reports as unused.
+- **Parameterized variables** - Names built from `$parameters$` that the engine can't trace across effect calls.
+- **Conditional paths** - Variables set in one branch and read in another where the engine doesn't see the connection.
+- **Temporary variables** - Local variables cleaned up with `remove_variable` that the engine reports as unused.
 
 ## Note
-- The engine log states "Use in unused scripted triggers and effects also does not count" — this is false. `cmf_suppress` works correctly even in effects that are never called.
+- The engine log states "Use in unused scripted triggers and effects also does not count". This is false. `cmf_suppress` works correctly even in effects that are never called.

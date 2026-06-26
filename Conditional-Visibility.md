@@ -15,9 +15,22 @@ cmm_example__example_toggle_on_changed = {
 }
 ```
 
-The setting value is applied automatically by CMM's auto-apply; the Scripted GUI just decides visibility.
+Add an `is_valid` block to grey out and disable a setting's control while keeping it visible:
 
-For [settings lists](Settings-List), the `_on_changed` Scripted GUI already exists (it's required for `cmm_apply_list_change`). Add `is_shown` to it:
+```
+cmm_example__example_toggle_on_changed = {
+	scope = country
+
+	is_valid = {
+		# Only allow changing this setting while another setting is enabled
+		"variable_map(cmm|flag:cmm_example__some_other_setting)" >= 1
+	}
+}
+```
+
+`is_shown` and `is_valid` can be combined in the same Scripted GUI.
+
+For [settings lists](Settings-List), add `is_shown` or `is_valid` to the list's `_on_changed` Scripted GUI:
 
 ```
 cmm_example__example_list_on_changed = {
@@ -34,8 +47,6 @@ cmm_example__example_list_on_changed = {
 	}
 }
 ```
-
-Text settings (which use a scripted effect callback) do not support conditional visibility.
 
 ## Action Bar Buttons
 

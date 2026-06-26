@@ -18,8 +18,8 @@ cmm_example_register_mod = {
 }
 ```
 
-- `item_count` -- the number of rows in the list, between 1 and 50.
-- `is_ordered` -- when set to 1, players can reorder rows by clicking the arrow buttons. Click moves one position; right-click moves to the top or bottom.
+- `item_count` - the number of rows in the list, between 1 and 50.
+- `is_ordered` - when set to 1, players can reorder rows by clicking the arrow buttons. Click moves one position; right-click moves to the top or bottom.
 
 ### How Ordering Works
 
@@ -289,7 +289,7 @@ cmm_example__example_list_on_changed = {
 }
 ```
 
-- `cmm_apply_list_change` -- a CMM-provided helper that handles all list interactions (reordering, toggling, dropdown cycling, and numeric changes).
+- `cmm_apply_list_change` - a CMM-provided helper that handles all list interactions (reordering, toggling, dropdown cycling, and numeric changes).
 
 ## Attaching Values to List Items
 
@@ -387,6 +387,6 @@ Row labels use the `[Mod_ID]__[Setting_ID]_i[N]_name` localization key pattern.
 - Items are auto-numbered starting from 1 in the order they are added.
 - Maximum 50 items (same limit as the static API). Items beyond 50 are silently ignored.
 - `cmm_finish_settings_list` must be called before any field registration (`cmm_register_list_bool_field`, etc.). Not needed when using `cmm_register_settings_list_from_list`.
-- The entire block runs on every registration cycle, but is idempotent -- items are only added on the first run.
+- The entire block runs on every registration cycle, but is idempotent - items are only added on the first run.
 - The Scripted GUI callback and localization for the list name, column header (`_item_column_name`), and field headers follow the same patterns as a static list.
 - When using `cmm_add_settings_list_item`, the `name` parameter sets the localization key for each row label. When using `cmm_register_settings_list_from_list`, row labels require `_item_N_name` localization keys.

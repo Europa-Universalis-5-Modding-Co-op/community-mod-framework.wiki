@@ -17,8 +17,8 @@ cmm_example_register_mod = {
 }
 ```
 
-- `character_limit` -- the maximum number of characters the player can enter. Must be at least 1.
-- `quote_text` -- when set to 1, CMM wraps the submitted text in double quotes before passing it to your effect. This is needed for use in some cases, such as `change_country_name = $text$`.
+- `character_limit` - the maximum number of characters the player can enter. Must be at least 1.
+- `quote_text` - when set to 1, CMM wraps the submitted text in double quotes before passing it to your effect. This is needed for use in some cases, such as `change_country_name = $text$`.
 
 Text settings use a **scripted effect** callback instead of a Scripted GUI. Create an effect that will run when text is submitted:
 

@@ -27,8 +27,8 @@ your_mod_on_register = {
 }
 ```
 
-- `cmf_on_mod_registration` -- the shared `on_action` provided by CMF. Append your own on_action under it.
-- `your_mod_on_register` -- your on_action that calls your registration effect. Can be named whatever you want.
+- `cmf_on_mod_registration` - the shared `on_action` provided by CMF. Append your own on_action under it.
+- `your_mod_on_register` - your on_action that calls your registration effect. Can be named whatever you want.
 
 Then create a **localization** file for your mod:
 
@@ -44,6 +44,6 @@ If you'd like to show that your mod is built on CMF, paste this banner at the bo
 
 ## Next Steps
 
-- [Community Mod Menu](CMM-Basic-Setup) -- setting up CMM settings (tabs, groups, setting types). Or use the **[CMM Visual Editor](CMM-Visual-Editor)** to generate all CMM files automatically.
-- [Custom Alerts](Custom-Alerts) -- dynamic alert notifications
-- [Action Bar](Action-Bar) -- custom action bar buttons
+- [Community Mod Menu](CMM-Basic-Setup) - setting up CMM settings (tabs, groups, setting types). Or use the **[CMM Visual Editor](CMM-Visual-Editor)** to generate all CMM files automatically.
+- [Custom Alerts](Custom-Alerts) - dynamic alert notifications
+- [Action Bar](Action-Bar) - custom action bar buttons

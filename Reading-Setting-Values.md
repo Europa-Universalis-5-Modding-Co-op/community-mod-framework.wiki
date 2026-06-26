@@ -56,8 +56,8 @@ Each field in a [settings list](Settings-List) is stored in the `cmm` variable m
 "variable_map(cmm|flag:[Your_Mod_ID]__[Your_Setting_ID]_i[item_number]_f[field_slot])"
 ```
 
-- `item_number` -- the item number (1 through `item_count`).
-- `field_slot` -- the field registration order (1 through 5). The first field you register gets slot 1, the second gets slot 2, and so on.
+- `item_number` - the item number (1 through `item_count`).
+- `field_slot` - the field registration order (1 through 5). The first field you register gets slot 1, the second gets slot 2, and so on.
 
 For example, the "enabled" bool field (slot 1) for item 3:
 
@@ -103,20 +103,20 @@ cmm_example_on_callback = {
 }
 ```
 
-- `var:cmf_callback` -- a country variable set to the flag of the target that was interacted with. Compare it to `flag:[Your_Mod_ID]__[Your_Setting_ID]` to identify which setting was modified.
+- `var:cmf_callback` - a country variable set to the flag of the target that was interacted with. Compare it to `flag:[Your_Mod_ID]__[Your_Setting_ID]` to identify which setting was modified.
 
 This works for all auto-apply setting types (toggle, dropdown, numeric, slider, button). Text settings fire their own scripted effect callback. List settings fire the on_action after `cmm_apply_list_change` processes the change.
 
 ## Setting Aliases
 
-You can give a setting an **alias** -- a second variable that mirrors the main setting value. This lets you use a shorter or more meaningful name in your scripts while keeping the CMM internal name intact.
+You can give a setting an **alias** - a second variable that mirrors the main setting value. This lets you use a shorter or more meaningful name in your scripts while keeping the CMM internal name intact.
 
 Aliases are:
-- **Synced on menu open** -- every time CMM registration runs, the alias is set to the current value.
-- **Synced on change** -- when the player changes the setting through the CMM UI, the alias is immediately updated (via `cmf_on_callback`).
-- **One-way** -- changing the alias variable directly (e.g. `change_variable`) does **not** update the main setting.
+- **Synced on menu open** - every time CMM registration runs, the alias is set to the current value.
+- **Synced on change** - when the player changes the setting through the CMM UI, the alias is immediately updated (via `cmf_on_callback`).
+- **One-way** - changing the alias variable directly (e.g. `change_variable`) does **not** update the main setting.
 
-Add `cmm_sync_setting_alias` in two places -- your registration effect (syncs on menu open) and your `cmf_on_callback` callback (syncs immediately on UI change):
+Add `cmm_sync_setting_alias` in two places - your registration effect (syncs on menu open) and your `cmf_on_callback` callback (syncs immediately on UI change):
 
 ```
 # In your registration effect:
@@ -206,7 +206,7 @@ if = {
 
 You can assign an alias to individual [dropdown](Dropdown) options. When that option is selected, a variable with the alias name is set. When a different option is selected, the alias variable is removed. This lets you check which option is active with `has_variable`.
 
-Add `cmm_sync_dropdown_option_alias` in two places, one call per aliased option. Not all options need an alias -- option 1 in this example has none.
+Add `cmm_sync_dropdown_option_alias` in two places, one call per aliased option. Not all options need an alias - option 1 in this example has none.
 
 ```
 # In your registration effect:
@@ -303,9 +303,9 @@ cmm_example__example_list_each_item = {
 }
 ```
 
-- `setting` -- the composite setting key (`[Your_Mod_ID]__[Your_Setting_ID]`).
-- `effect` -- the name of your scripted effect to call for each item.
-- `$i$` -- the stable item number (1 through `item_count`), not the display position. Items are visited in display order, so for an ordered list where the player has reordered to [3, 1, 2], your effect runs with `$i$=3` first, then `$i$=1`, then `$i$=2`.
+- `setting` - the composite setting key (`[Your_Mod_ID]__[Your_Setting_ID]`).
+- `effect` - the name of your scripted effect to call for each item.
+- `$i$` - the stable item number (1 through `item_count`), not the display position. Items are visited in display order, so for an ordered list where the player has reordered to [3, 1, 2], your effect runs with `$i$=3` first, then `$i$=1`, then `$i$=2`.
 
 ## List Item Values
 

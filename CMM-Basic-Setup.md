@@ -20,6 +20,6 @@ Optionally, if you need [conditional visibility](Conditional-Visibility) or [set
 
 ## Next Steps
 
-- [Registering Settings](Registering-Settings) -- all supported setting types
-- [Reading Setting Values](Reading-Setting-Values) -- how to access setting values in your mod
-- [Localization](Localization) -- localization key reference
+- [Registering Settings](Registering-Settings) - all supported setting types
+- [Reading Setting Values](Reading-Setting-Values) - how to access setting values in your mod
+- [Localization](Localization) - localization key reference

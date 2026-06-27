@@ -30,6 +30,8 @@ cmm_example__example_toggle_on_changed = {
 
 `is_shown` and `is_valid` can be combined in the same Scripted GUI.
 
+A group with no visible settings is hidden automatically, and this cascades upward: a tab with no visible groups, and a mod with no visible tabs, are hidden too.
+
 For [settings lists](Settings-List), add `is_shown` or `is_valid` to the list's `_on_changed` Scripted GUI:
 
 ```

@@ -40,7 +40,7 @@ c:FRA = { save_scope_as = cmf_log_arg2 }
 cmf_log_with_scope_args = { action = my_mod_transferred_to }
 ```
 
-Called from the Papal States scope, renders as **Papal States | Spain transferred to France**, where Papal States (i.e. if the host is the Papal States).
+Called from the Papal States scope, this renders as **Papal States | Spain transferred to France**, with the actor country shown before the pipe.
 
 ### Log with a Single Scope Argument
 

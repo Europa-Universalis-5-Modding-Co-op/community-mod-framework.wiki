@@ -29,11 +29,15 @@ The icon and background are game concept textures keyed `<mod_id>_banner_logo` a
 # in_game/common/game_concepts/your_mod_banner.txt
 your_mod_banner_logo = {
 	texture = "mods/your_mod_banner_logo"
+	shown_in_encyclopedia = no
 }
 your_mod_banner_background = {
 	texture = "mods/your_mod_banner_background"
+	shown_in_encyclopedia = no
 }
 ```
+
+`shown_in_encyclopedia = no` keeps the texture-only concept out of the Europedia's Game Concepts page, since it has no real name or description to show there.
 
 ## Localization
 

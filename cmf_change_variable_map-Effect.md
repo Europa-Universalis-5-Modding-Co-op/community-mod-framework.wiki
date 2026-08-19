@@ -43,7 +43,3 @@ cmf_change_global_variable_map = {
 | `name` | Variable map name |
 | `key` | Map key (flag or scope) |
 | `value` | New value (flag, scope, or literal) |
-
-## Notes
-
-- These are convenience wrappers around `remove_from_variable_map` + `add_to_variable_map` (and the local/global equivalents).

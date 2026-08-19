@@ -29,7 +29,7 @@ Where in this example:
 - `general_toggles` is the group ID
 - `example_toggle` is the setting ID
 
-You only need one key per tab, group, and setting you make.
+You only need one key per tab, group, and setting you make. [Sub-tabs](Sub-Tabs) use the same key format as tabs.
 
 ## Dropdown Options
 
@@ -75,6 +75,7 @@ Settings lists require several additional localization keys:
 | `[Mod_ID]__[Setting_ID]__[Field_ID]_name` | Field column labels |
 | `[Mod_ID]__[Setting_ID]__[Field_ID]_desc` | Field column header tooltip (optional) |
 | `[Mod_ID]__[Setting_ID]__[Field_ID]_option_[index]_name` | Dropdown field options |
+| `[Mod_ID]__[Setting_ID]__[Field_ID]_text` | Button field caption |
 
 Example:
 

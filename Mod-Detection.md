@@ -16,6 +16,22 @@ if = {
 The `mod_id` is the same id the mod registers with. 
 
 
+## cmf_was_mod_active_at_game_start
+
+`cmf_was_mod_active_at_game_start` returns true when a mod was active at the moment this game was first started as a new game.
+
+```
+if = {
+	limit = {
+		cmf_was_mod_active_at_game_start = { mod_id = some_other_mod }
+	}
+	# Runs only when the game was started with some_other_mod
+}
+```
+
+`cmf_game_start_mods_recorded` is false for saves created before this feature was added to CMF, where the game-start mod list isn't set.
+
+
 ## cmf_register_mod
 
 Any mod that registers CMM settings is registered automatically. If your mod does not register any CMM settings, call `cmf_register_mod` so other mods can detect it. Call it from your `cmf_on_mod_registration` hook:

@@ -37,7 +37,7 @@ cmf_add_action_bar_element = {
 }
 ```
 
-This adds the button to the global registry and every country's personal list.
+Call it from your `cmf_on_mod_registration` hook; a button that is no longer registered there is removed.
 
 ### Remove a Button
 

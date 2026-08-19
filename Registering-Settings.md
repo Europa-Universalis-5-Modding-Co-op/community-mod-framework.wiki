@@ -12,6 +12,8 @@ All setting types below are registered inside the registration effect you create
 | [Numeric](Numeric) | `cmm_register_numeric_setting` | Numeric stepper with min/max/step |
 | [Slider](Slider) | `cmm_register_slider_setting` | Draggable slider control |
 
-All setting types have [global variants](Global-Settings) that are shared across all players and host-editable in multiplayer.
+All setting types except text have [global variants](Global-Settings) that are shared across all players and host-editable in multiplayer.
+
+The `tab_id` and `group_id` you pass create the tab and group. To nest one tab under another, see [Sub-Tabs](Sub-Tabs).
 
 For settings that require callbacks, see [Advanced Settings](Advanced-Settings).

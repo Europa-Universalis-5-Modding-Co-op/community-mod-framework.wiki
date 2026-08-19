@@ -1,6 +1,6 @@
 ![CMM Ordered Settings List](https://raw.githubusercontent.com/Europa-Universalis-5-Modding-Co-op/community-mod-framework/main/assets/images/cmm/CMM_Ordered_Settings_List.png)
 
-A settings list allows you to make a table of items where each row has one or more settings (toggles, dropdowns, or numeric steppers). Lists can optionally be ordered, allowing players to rearrange rows.
+A settings list allows you to make a table of items where each row has one or more settings (toggles, dropdowns, numeric steppers, sliders, buttons, read-only data, or read-only text). Lists can optionally be ordered, allowing players to rearrange rows.
 
 ## Registering a List
 
@@ -113,6 +113,97 @@ Data fields are display-only: the player cannot edit the value. Use them to show
 
 Data field values are stored in the same `cmm` variable map as other fields (keyed by `flag:[mod_id]__[setting_id]_i[N]_f[slot]`) and can be read the same way. Data fields also support prefix/postfix display formatting (see [List Field Display Formatting](#list-field-display-formatting) below).
 
+**Button field** (button column):
+
+```
+	cmm_register_list_button_field = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = action
+	}
+```
+
+Button fields store no value. A press records the item and slot it came from, which the list's
+`_on_changed` reads after `cmm_apply_list_change`:
+
+```
+cmm_example__example_list_on_changed = {
+	scope = country
+
+	effect = {
+		cmm_apply_list_change = {
+			setting = cmm_example__example_list
+		}
+		if = {
+			limit = { has_variable = cmm_list_button_item }
+			# React to the press here; var:cmm_list_button_item is the item ordinal
+			remove_variable = cmm_list_button_item
+			remove_variable = cmm_list_button_slot
+		}
+	}
+}
+```
+
+The button's caption comes from a `_text` localization key, and its tooltip from `_desc`:
+
+```yaml
+l_english:
+ cmm_example__example_list__action_name: "Action"
+ cmm_example__example_list__action_text: "Run"
+ cmm_example__example_list__action_desc: "What this button does."
+```
+
+**Text field** (display-only text column):
+
+```
+	cmm_register_list_text_field = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = status
+	}
+```
+
+Each cell localizes the per-item key set with `cmm_set_list_text_value`; items with no key set
+render empty.
+
+```
+	cmm_set_list_text_value = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = status
+		item = 1
+		value = flag:cmm_example_status_ready
+	}
+```
+
+## Opening a Tab From a Button
+
+A button field can open one of your tabs instead of reporting its press. Call
+`cmm_set_list_button_open_tab` after registering the field, once per item:
+
+```
+	cmm_register_list_button_field = {
+		mod_id = cmm_example
+		setting_id = example_list
+		field_id = settings
+	}
+
+	cmm_set_list_button_open_tab = { mod_id = cmm_example setting_id = example_list field_id = settings item = 1 tab_id = alpha }
+	cmm_set_list_button_open_tab = { mod_id = cmm_example setting_id = example_list field_id = settings item = 2 tab_id = beta }
+```
+
+Naming a tab that has sub-tabs opens the sub-tab it opens on, the same tab the parent's own tab
+button lands on. An item with a target does not set `cmm_list_button_item`, so a list whose every
+button opens a tab needs nothing in its `_on_changed` beyond `cmm_apply_list_change`.
+
+Targets are re-asserted each registration pass like the rest of your registration block. To give
+one item back an ordinary press, call `cmm_clear_list_button_open_tab` with the same
+`mod_id`, `setting_id`, `field_id` and `item`.
+
+### Applying a Value Across a Column
+
+Right-click a cell to apply that row's value to every row; right-click the column header to apply the first row's value to every row. Bool columns toggle instead of copy. Button, data, and text columns hold no editable value, so they have no apply control.
+
 ## List Field Display Formatting
 
 Numeric, slider, and data fields can display prefix and/or postfix text around the value, including formatting codes like color tags.
@@ -178,7 +269,7 @@ l_english:
 
 Registering a field always resets its localization to the field_id defaults (`[Mod_ID]__[Setting_ID]__[Field_ID]_name` and the matching root) and clears its format flag. So when re-registering a field at runtime (for example to change its bounds), re-apply `cmm_set_list_field_format` and `cmm_set_list_field_localization` afterwards.
 
-Changing any dropdown setting refreshes the list display caches, so repointing driven from a dropdown change shows immediately.
+Repointing driven from a dropdown change shows immediately.
 
 ## Disabling Fields for Specific Items
 

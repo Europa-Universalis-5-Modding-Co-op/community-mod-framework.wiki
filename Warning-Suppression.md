@@ -2,7 +2,7 @@ CMF provides a `cmf_suppress` effect to silence "used but never set" and "set bu
 
 ## Usage
 
-You can call `cmf_suppress` anywhere, it will have no effect, it takes a single argument `v` for either the flag or variable name.
+`cmf_suppress` takes a single argument `v`, the flag or variable name. It does nothing at runtime, so you can call it anywhere.
 
 ```
 cmf_suppress = { v = my_variable }

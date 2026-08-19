@@ -55,7 +55,7 @@ cmm_example__example_list_on_changed = {
 Create a Scripted GUI named the same as the element and register it with `cmf_register_scripted_gui`:
 
 ```
-# In your on_game_start or registration effect, after cmf_add_action_bar_element:
+# In your registration effect, after cmf_add_action_bar_element:
 cmf_register_scripted_gui = {
 	element = cmf_action_bar_element_example
 }

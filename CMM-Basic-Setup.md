@@ -2,7 +2,7 @@ The guide below is based on the CMM Example Mod, which can be found [here on Git
 
 You can always use any file name you want, but they must be placed in the correct folder and have the correct file extension.
 
-> **Tip:** If you prefer not to write code by hand, use the [CMM Visual Editor](CMM-Visual-Editor) instead.
+> **Tip:** If you prefer not to write script by hand, use the [CMM Visual Editor](CMM-Visual-Editor) instead.
 
 ## Registration Hook
 

@@ -15,7 +15,7 @@ The fastest way to get started with CMM settings is the [CMM Visual Editor](CMM-
 | [Community Mod Menu](Community-Mod-Menu) | Shared in-game settings UI for mods |
 | [CMM Visual Editor](CMM-Visual-Editor) | Browser-based tool for creating CMM settings without scripting |
 | [Action Bar](Action-Bar) | Custom action bar with configurable buttons |
-| [Custom Alerts](Custom-Alerts) | Dynamic, dismissable alerts in the in-game alert bar |
+| [Custom Alerts](Custom-Alerts) | Dynamic alerts in the in-game alert bar with configurable click behavior |
 | [Mod Banners](Mod-Banners) | Display your mod as a banner on the pre-game lobby screen |
 | [Mod Action Log](Mod-Action-Log) | Global in-game log for recording mod actions with actor and arguments |
 | [On-Action Hooks](On-Action-Hooks) | Post-lobby game start/load hooks, country transfer, and recurring pulses |
